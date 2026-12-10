@@ -26,7 +26,7 @@ public class VmsServiceApplication {
 //    }
 
     public static void main(String[] args) {
-        //Sentry.init("https://38ddc9b80c144435bd5feeccf4d93078@sentry.itheima.net/14");
+        //Sentry.init("https://38ddc9b80c144435bd5feeccf4d93078@/14");
         SpringApplication.run(VmsServiceApplication.class, args);
     }
 }

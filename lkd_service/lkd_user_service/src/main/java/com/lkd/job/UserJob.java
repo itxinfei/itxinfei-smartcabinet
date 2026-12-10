@@ -24,7 +24,7 @@ public class UserJob {
     @XxlJob("testHandler")
     public ReturnT<String> testHandler(String param) throws Exception {
 
-        log.info("立可得集成xxl-job");
+        log.info("心飞货柜集成xxl-job");
         return ReturnT.SUCCESS;
     }
     */

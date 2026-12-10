@@ -13,7 +13,7 @@
     <artifactId>lkd_parent</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>立可得2.0</name>
+    <name>心飞货柜2.0</name>
 
     <modules>
         <module>lkd_common</module>
