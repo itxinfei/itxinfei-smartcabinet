@@ -9,7 +9,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 /**
- * @Author pangzhao
+ * @author itxinfei
  * @Date 2022-2-15 12:25
  * @Description
  **/

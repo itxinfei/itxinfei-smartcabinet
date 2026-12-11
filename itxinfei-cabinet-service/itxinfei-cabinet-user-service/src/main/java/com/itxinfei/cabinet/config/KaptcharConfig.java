@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import java.util.Properties;
 
 /**
- * @Author pangzhao
+ * @author itxinfei
  * @Date 2022-2-14 16:46
  * @Description 图形验证码
  **/
