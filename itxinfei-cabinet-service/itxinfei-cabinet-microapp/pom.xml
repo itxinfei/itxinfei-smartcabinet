@@ -13,7 +13,7 @@
     <dependencies>
         <dependency>
             <groupId>com.itxinfei.cabinet</groupId>
-            <artifactId>service_common</artifactId>
+            <artifactId>itxinfei-cabinet-service-common</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <!--es相关依赖-->

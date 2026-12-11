@@ -11,6 +11,10 @@
 
     <artifactId>itxinfei-cabinet-client</artifactId>
 
+    <properties>
+        <lombok.version>1.18.30</lombok.version>
+    </properties>
+
     <dependencies>
 
         <dependency>

@@ -14,14 +14,14 @@
 
     <modules>
         <module>service_common</module>
-        <module>itxinfei-cabinet-vms_service</module>
-        <module>itxinfei-cabinet-order_service</module>
-        <module>itxinfei-cabinet-status_service</module>
-        <module>itxinfei-cabinet-user_service</module>
-        <module>itxinfei-cabinet-production_service</module>
+        <module>itxinfei-cabinet-vms-service</module>
+        <module>itxinfei-cabinet-order-service</module>
+        <module>itxinfei-cabinet-status-service</module>
+        <module>itxinfei-cabinet-user-service</module>
+        <module>itxinfei-cabinet-production-service</module>
         <module>itxinfei-cabinet-microapp</module>
-        <module>itxinfei-cabinet-gate_way</module>
-        <module>itxinfei-cabinet-gateway_microapp</module>
+        <module>itxinfei-cabinet-gateway</module>
+        <module>itxinfei-cabinet-gateway-microapp</module>
     </modules>
 
     <dependencies>

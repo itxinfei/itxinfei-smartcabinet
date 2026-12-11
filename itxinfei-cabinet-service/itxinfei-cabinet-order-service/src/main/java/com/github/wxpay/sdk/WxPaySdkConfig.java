@@ -21,8 +21,8 @@ public class WxPaySdkConfig extends WXPayConfig {
     }
 
     @Override
-    public WXPayConstants.SignType getSignType() {
-        return null;
+    public String getNotifyUrl() {
+        return wxConfig.getNotifyUrl();
     }
 
     @Override
@@ -38,6 +38,11 @@ public class WxPaySdkConfig extends WXPayConfig {
     @Override
     public InputStream getCertStream() {
         return null;
+    }
+
+    @Override
+    public boolean useSandbox() {
+        return false;
     }
 
     @Override

@@ -9,12 +9,12 @@
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>itxinfei-cabinet-production_service</artifactId>
+    <artifactId>itxinfei-cabinet-production-service</artifactId>
     <packaging>jar</packaging>
     <dependencies>
         <dependency>
             <groupId>com.itxinfei.cabinet</groupId>
-            <artifactId>service_common</artifactId>
+            <artifactId>itxinfei-cabinet-service-common</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>

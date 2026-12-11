@@ -8,7 +8,7 @@
         <version>0.0.1-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
-    <artifactId>itxinfei-cabinet-gateway_microapp</artifactId>
+    <artifactId>itxinfei-cabinet-gateway-microapp</artifactId>
     <packaging>jar</packaging>
     <dependencies>
         <dependency>
