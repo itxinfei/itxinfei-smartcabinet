@@ -1,4 +1,4 @@
-# Likeady (lkd_parent)
+# Likeady (itxinfei-cabinet-parent)
 
 [中文](README.md) · English
 

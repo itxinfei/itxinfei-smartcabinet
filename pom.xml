@@ -9,16 +9,16 @@
         <version>2.3.1.RELEASE</version>
     </parent>
 
-    <groupId>com.lkd</groupId>
-    <artifactId>lkd_parent</artifactId>
+    <groupId>com.itxinfei.cabinet</groupId>
+    <artifactId>itxinfei-cabinet-parent</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>心飞货柜2.0</name>
 
     <modules>
-        <module>lkd_common</module>
-        <module>lkd_service</module>
-        <module>lkd_client</module>
+        <module>itxinfei-cabinet-common</module>
+        <module>itxinfei-cabinet-service</module>
+        <module>itxinfei-cabinet-client</module>
     </modules>
 
     <properties>
