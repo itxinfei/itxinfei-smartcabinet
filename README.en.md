@@ -1,5 +1,7 @@
 # Likeady (itxinfei-cabinet-parent)
 
+> Website: <https://itxinfei-smartcabinet.pages.dev/> | Repository: <https://github.com/itxinfei/itxinfei-smartcabinet>
+
 [中文](README.md) · English
 
 A vending-machine operation platform. As the fleet of machines and the number of partner sites grew, a single admin console stopped being enough, so version 2 split the system into six parts:

@@ -1,5 +1,7 @@
 # 心飞货柜
 
+> 官网：<https://itxinfei-smartcabinet.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-smartcabinet> · <https://github.com/itxinfei/itxinfei-smartcabinet>
+
 ## 1.系统背景
 
  随着心飞货柜公司运营规模的扩大， 设备数量及点位数量迅速增长，合作点位主数量不断增加，原有的单一的管理后台已经无法满足日常管理的需要。 为此心飞货柜公司决定对平台进行一次大版本的升级：主要是将系统做了切分，整体系统分成六大块：
