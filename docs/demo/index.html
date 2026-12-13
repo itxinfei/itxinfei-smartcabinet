@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登录 · 心飞货柜</title>
+<script>
+(function(){var K='xinfei:demo:gate:itxinfei-smartcabinet';function ok(){try{var v=JSON.parse(localStorage.getItem(K)||'null');return v&&Date.now()-v.t<43200000}catch(e){return false}}function gate(){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;background:rgba(15,23,42,.14);backdrop-filter:blur(2px) saturate(104%);display:grid;place-items:center;padding:16px;z-index:9"><div style="max-width:420px;width:100%;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(8,14,24,.3);border:1px solid rgba(255,255,255,.7);padding:24px;text-align:center"><p style="font-size:14px;color:#334155;margin:0 0 12px">微信关注公众号「心飞为你飞」，回复 <b>itxinfei-smartcabinet</b> 获取访问码</p><input id="cg" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px" placeholder="访问码"><button id="cb" style="margin-top:12px;width:100%;padding:10px;background:#8D46E7;color:#fff;border:0;border-radius:8px;font-size:14px">进入演示</button><p id="ce" style="color:#dc2626;font-size:12px;margin-top:8px;min-height:16px"></p></div>');var i=document.getElementById('cg'),b=document.getElementById('cb');b.onclick=function(){if(i.value.trim()!=='itxinfei'){document.getElementById('ce').textContent='口令不正确，请确认公众号回复后重试';return}localStorage.setItem(K,JSON.stringify({t:Date.now()}));location.reload()}}document.addEventListener('DOMContentLoaded',function(){if(!ok())gate()})})();
+</script>
+<style>
+:root{--p:#8D46E7;--bg:#f4f6fb;--t:#101010}
+@media(prefers-color-scheme:dark){:root{--bg:#08090a;--t:#e5eef6}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--t)}
+.box{width:min(420px,92vw);background:#fff;border-radius:14px;padding:32px 28px;box-shadow:0 24px 60px rgba(8,14,24,.12)}
+@media(prefers-color-scheme:dark){.box{background:#101215}}
+.k{font-size:13px;letter-spacing:.14em;color:var(--p)}
+h1{font-size:22px;margin:8px 0 4px}
+.s{font-size:13px;color:rgb(16 16 16/66%);margin:0 0 24px}
+@media(prefers-color-scheme:dark){.s{color:rgb(229 236 246/66%)}}
+label{display:block;font-size:13px;margin:12px 0 6px}
+input{width:100%;padding:10px 12px;border:1px solid rgb(16 16 16/14%);border-radius:8px;font-size:14px}
+@media(prefers-color-scheme:dark){input{background:#101215;border-color:rgb(229 236 246/16%);color:var(--t)}}
+button{width:100%;margin-top:20px;padding:10px;background:var(--p);color:#fff;border:0;border-radius:8px;font-size:14px}
+.n{margin-top:16px;font-size:12px;background:rgb(245 158 11/12%);border:1px solid rgb(245 158 11/30%);border-radius:8px;padding:10px 12px}
+</style>
+</head>
+<body data-demo-standalone="1">
+<div class="box">
+<span class="k">心飞系列 · ITXINFEI SMARTCABINET</span>
+<h1>心飞货柜</h1>
+<p class="s">演示环境 · 账号与密码已预填</p>
+<label for="u">账号</label><input id="u" value="admin" autocomplete="off">
+<label for="p">密码</label><input id="p" type="password" value="123456" autocomplete="off">
+<button id="go">登录</button>
+<div class="n">演示环境 · 心飞软件 · 账号 admin / 密码 123456，数据全部本地虚构</div>
+</div>
+<script>document.getElementById('go').onclick=function(){var b=document.createElement('div');b.innerHTML='<h2>欢迎，admin</h2><p>心飞货柜演示占位：智能柜设备管理与开柜控制，以源码仓库为准，数据全部本地虚构。</p><table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left;padding:8px;border-bottom:1px solid rgb(16 16 16/12%)">模块</th><th style="text-align:left;padding:8px;border-bottom:1px solid rgb(16 16 16/12%)">说明</th></tr><tr><td style="padding:8px">格口管理</td><td style="padding:8px">演示占位条目</td></tr><tr><td style="padding:8px">开柜控制</td><td style="padding:8px">演示占位条目</td></tr></table>';document.body.appendChild(b);this.closest('.box').style.display='none'};</script>
+</body>
+</html>

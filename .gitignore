@@ -4,3 +4,6 @@
 /doc/
 
 target/
+
+!/docs/demo/
+!/docs/.nojekyll
