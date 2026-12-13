@@ -21,3 +21,21 @@
   Cache-Control: public, max-age=604800
 /img/*
   Cache-Control: public, max-age=604800
+
+# 演示端静态资源（后台 + 各端 App）
+/demo/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.png
+  Cache-Control: public, max-age=31536000, immutable
+
+# 门禁脚本与二维码不带内容哈希，禁止长缓存（窄规则必须放在扩展名长缓存之后）
+/demo/assets/gate/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/demo/assets/gate/*.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
