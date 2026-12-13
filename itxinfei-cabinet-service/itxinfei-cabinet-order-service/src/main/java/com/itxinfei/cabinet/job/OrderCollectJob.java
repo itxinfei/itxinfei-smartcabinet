@@ -9,7 +9,6 @@ import com.itxinfei.cabinet.feignService.VMService;
 import com.itxinfei.cabinet.service.OrderCollectService;
 import com.itxinfei.cabinet.service.OrderService;
 import com.itxinfei.cabinet.viewmodel.PartnerViewModel;
-import com.xxl.job.core.biz.model.ReturnT;
 import com.xxl.job.core.handler.annotation.XxlJob;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,7 +34,7 @@ public class OrderCollectJob {
      * @return
      */
     @XxlJob("orderCollectJobHandler")
-    public ReturnT<String> collectTask(String param){
+    public void collectTask(){
 
         var yesterday = LocalDate.now().plusDays(-1);
 
@@ -63,7 +62,6 @@ public class OrderCollectJob {
             orderCollectService.save(orderCollect);
 
         } );
-        return ReturnT.SUCCESS;
 
     }
     

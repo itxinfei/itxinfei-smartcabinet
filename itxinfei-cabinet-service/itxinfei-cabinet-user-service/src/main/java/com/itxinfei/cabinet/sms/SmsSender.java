@@ -1,12 +1,12 @@
 package com.itxinfei.cabinet.sms;
 
-import com.alibaba.alicloud.sms.ISmsService;
-import com.aliyuncs.dysmsapi.model.v20170525.SendSmsRequest;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.alibaba.fastjson2.JSONObject;
+import com.aliyun.dysmsapi20170525.Client;
+import com.aliyun.dysmsapi20170525.models.SendSmsRequest;
+import com.aliyun.teaopenapi.models.Config;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -14,8 +14,15 @@ import org.springframework.stereotype.Component;
 public class SmsSender {
     @Autowired
     private SmsConfig smsConfig;
-    @Autowired
-    private ISmsService smsService;
+
+    @Value("${spring.cloud.alicloud.access-key:}")
+    private String accessKeyId;
+
+    @Value("${spring.cloud.alicloud.secret-key:}")
+    private String accessKeySecret;
+
+    @Value("${spring.cloud.alicloud.sms.endpoint:dysmsapi.aliyuncs.com}")
+    private String endpoint;
 
     /**
      *  发送验证码短信
@@ -23,23 +30,24 @@ public class SmsSender {
      * @param code 手机验证码
      */
     public void sendMsg(String telphone,String code){
-        // 组装请求对象-具体描述见控制台-文档部分内容
-        SendSmsRequest request = new SendSmsRequest();
-
-        // 必填:待发送手机号
-        request.setPhoneNumbers(telphone);
-        // 必填:短信签名-可在短信控制台中找到
-        request.setSignName(smsConfig.getSignName());
-        // 必填:短信模板-可在短信控制台中找到
-        request.setTemplateCode(smsConfig.getTemplateCode());
-        // 可选:模板中的变量替换JSON串,如模板内容为"【企业级分布式应用服务】,您的验证码为${code}"时,此处的值为
-        ObjectMapper mapper = new ObjectMapper();
-        JsonNode rootNode = mapper.createObjectNode();
-        ((ObjectNode)rootNode).put("code",code);
-
         try {
-            request.setTemplateParam(mapper.writeValueAsString(rootNode));
-            smsService.sendSmsRequest(request);
+            Config config = new Config()
+                    .setAccessKeyId(accessKeyId)
+                    .setAccessKeySecret(accessKeySecret);
+            config.endpoint = endpoint;
+
+            Client client = new Client(config);
+
+            JSONObject templateParam = new JSONObject();
+            templateParam.put("code", code);
+
+            SendSmsRequest request = new SendSmsRequest()
+                    .setPhoneNumbers(telphone)
+                    .setSignName(smsConfig.getSignName())
+                    .setTemplateCode(smsConfig.getTemplateCode())
+                    .setTemplateParam(templateParam.toJSONString());
+
+            client.sendSms(request);
         }
         catch (Exception e) {
             log.error("send sms error.",e);

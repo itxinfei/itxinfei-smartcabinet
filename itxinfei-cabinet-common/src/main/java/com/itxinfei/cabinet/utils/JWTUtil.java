@@ -1,7 +1,9 @@
 package com.itxinfei.cabinet.utils;
 
 import com.itxinfei.cabinet.http.view.TokenObject;
-import io.jsonwebtoken.*;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtBuilder;
+import io.jsonwebtoken.Jwts;
 import lombok.Data;
 
 import javax.crypto.SecretKey;
@@ -29,13 +31,13 @@ public class JWTUtil {
         ZoneId zoneId = ZoneId.systemDefault();
         ZonedDateTime zdt = LocalDateTime.now().plusDays(7).atZone(zoneId);
         //添加构成JWT的参数
-        JwtBuilder builder = Jwts.builder().setHeaderParam("typ", "JWT")
-                .setId("itxinfei-cabinet") //签发应用Id
-                .setIssuedAt(Date.from(zdt.toInstant())) //签发时间
-                .setHeaderParam("alg", "HS256")  //加密算法
-                .addClaims(JsonUtil.convertToMap(tokenObject))
-                .setExpiration(Date.from(zdt.toInstant()))  //设置过期时间
-                .signWith(SignatureAlgorithm.HS256, secretKey);  //用密钥签名
+        JwtBuilder builder = Jwts.builder()
+                .header().type("JWT").and()
+                .id("itxinfei-cabinet") //签发应用Id
+                .issuedAt(Date.from(zdt.toInstant())) //签发时间
+                .claims().add(JsonUtil.convertToMap(tokenObject)).and()
+                .expiration(Date.from(zdt.toInstant()))  //设置过期时间
+                .signWith(secretKey, Jwts.SIG.HS256);  //用密钥签名
 
 
         //生成JWT
@@ -49,15 +51,13 @@ public class JWTUtil {
         //签名秘钥，和生成的签名的秘钥一模一样
         SecretKey key = generalKey(secret);
         try {
+            Claims claims = Jwts.parser()
+                    .verifyWith(key)
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
 
-//            ZoneId zoneId = ZoneId.systemDefault();
-//            ZonedDateTime zdt = LocalDateTime.now().atZone(zoneId);
-            Jwt jwt = Jwts.parser()
-                    .setSigningKey(key)
-                    .parse(token);
-
-
-            Date date = ((Claims) jwt.getBody()).getExpiration();
+            Date date = claims.getExpiration();
             if (date == null) {
                 return new VerifyResult(false, 5002);
             }
@@ -71,7 +71,7 @@ public class JWTUtil {
             e.printStackTrace();
 
             return new VerifyResult(false, 5002);
-        }//设置需要解析的jwt
+        }
     }
 
     public static TokenObject decode(String token) throws IOException {
@@ -88,12 +88,8 @@ public class JWTUtil {
      * @return
      */
     private static SecretKey generalKey(String jwtSecret) {
-        SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.HS256;
-
-        byte[] encodedKey = Base64.getMimeDecoder().decode(jwtSecret);//DatatypeConverter.parseBase64Binary(jwtSecret);//Base64.getDecoder().decode(jwtSecret);
-        SecretKey key = new SecretKeySpec(encodedKey, signatureAlgorithm.getJcaName());
-
-        return key;
+        byte[] encodedKey = Base64.getMimeDecoder().decode(jwtSecret);
+        return new SecretKeySpec(encodedKey, "HmacSHA256");
     }
 
     @Data

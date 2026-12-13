@@ -1,7 +1,6 @@
 package com.itxinfei.cabinet.client.emq;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONPath;
+import com.alibaba.fastjson2.JSON;
 import com.itxinfei.cabinet.client.config.EmqConfig;
 import com.itxinfei.cabinet.client.config.MsgType;
 import com.itxinfei.cabinet.client.emq.msg.*;
@@ -54,7 +53,7 @@ public class EmqMsgCallback implements MqttCallbackExtended {
             System.out.println(topic);
             String payload = new String(mqttMessage.getPayload());
 
-            String msgType = (String) JSONPath.read(payload, "$.msgType");
+            String msgType = JSON.parseObject(payload).getString("msgType");
             log.info("************msgType {} payload {}*************", msgType,payload);
             //商品同步
             if(MsgType.skuCfg.getType().equalsIgnoreCase(msgType)){
@@ -103,10 +102,10 @@ public class EmqMsgCallback implements MqttCallbackExtended {
             try {
                 MqttMessage mqttMessage= iMqttDeliveryToken.getMessage();
                 String payload = new String(mqttMessage.getPayload());
-                String msgType = (String) JSONPath.read(payload, "$.msgType");
+                String msgType = JSON.parseObject(payload).getString("msgType");
                 log.info("-------------deliveryComplete-------------{},{}",msgType,payload);
                 if(MsgType.vendoutResp.getType().equalsIgnoreCase(msgType)){
-                    String orderNo = (String) JSONPath.read(payload, "$.vendoutResult.orderNo");
+                    String orderNo = JSON.parseObject(payload).getJSONObject("vendoutResult").getString("orderNo");
                     dataProcessService.vendoutComplete(orderNo);
                 }
             } catch (Exception e) {

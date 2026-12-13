@@ -2,7 +2,7 @@ package com.itxinfei.cabinet.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.cabinet.dao.VmCfgVersionDao;
 import com.itxinfei.cabinet.entity.VendingMachineEntity;
 import com.itxinfei.cabinet.entity.VmCfgVersionEntity;

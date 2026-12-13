@@ -3,7 +3,7 @@ package com.itxinfei.cabinet.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.google.common.base.Strings;
 import com.itxinfei.cabinet.dao.NodeDao;
 import com.itxinfei.cabinet.entity.NodeEntity;
@@ -53,7 +53,7 @@ public class NodeServiceImpl  extends ServiceImpl<NodeDao, NodeEntity> implement
         LambdaQueryWrapper<VendingMachineEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper
                 .eq(VendingMachineEntity::getNodeId,id);
-        Integer count = vmService.count(queryWrapper);
+        Integer count = (int) vmService.count(queryWrapper);
         if(count>0){
             throw new LogicException("点位下有售货机，不可删除");
         }
@@ -91,6 +91,6 @@ public class NodeServiceImpl  extends ServiceImpl<NodeDao, NodeEntity> implement
         LambdaQueryWrapper<NodeEntity> qw = new LambdaQueryWrapper<>();
         qw.eq(NodeEntity::getOwnerId,ownerId);
 
-        return this.count(qw);
+        return (int) this.count(qw);
     }
 }

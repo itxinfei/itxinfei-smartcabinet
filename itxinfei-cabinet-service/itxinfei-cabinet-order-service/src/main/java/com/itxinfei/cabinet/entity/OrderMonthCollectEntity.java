@@ -9,7 +9,7 @@ import lombok.Data;
 @Data
 @TableName(value = "tb_order_month_collect")
 public class OrderMonthCollectEntity{
-    @TableId(value = "id",type = IdType.ID_WORKER)
+    @TableId(value = "id",type = IdType.ASSIGN_ID)
     private long id;
     @TableField(value = "company_id")
     private int companyId;

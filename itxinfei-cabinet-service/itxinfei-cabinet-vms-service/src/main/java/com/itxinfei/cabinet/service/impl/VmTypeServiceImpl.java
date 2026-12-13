@@ -2,7 +2,7 @@ package com.itxinfei.cabinet.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.cabinet.dao.VmTypeDao;
 import com.itxinfei.cabinet.entity.VendingMachineEntity;
 import com.itxinfei.cabinet.entity.VmTypeEntity;

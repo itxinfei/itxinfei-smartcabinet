@@ -1,7 +1,7 @@
 package com.itxinfei.cabinet.http.controller;
 import com.google.common.base.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 /**
  * controller父类
  */

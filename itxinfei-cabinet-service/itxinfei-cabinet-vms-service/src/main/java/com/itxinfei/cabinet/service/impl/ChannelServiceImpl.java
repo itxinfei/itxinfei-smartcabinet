@@ -2,7 +2,7 @@ package com.itxinfei.cabinet.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.cabinet.dao.ChannelDao;
 import com.itxinfei.cabinet.entity.ChannelEntity;
 import com.itxinfei.cabinet.entity.PolicyEntity;

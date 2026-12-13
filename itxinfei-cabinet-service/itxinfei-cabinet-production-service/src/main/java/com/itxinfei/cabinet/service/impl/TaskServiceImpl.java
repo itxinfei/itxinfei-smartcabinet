@@ -3,7 +3,7 @@ package com.itxinfei.cabinet.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.google.common.base.Strings;
 import com.google.common.collect.Lists;
 import com.itxinfei.cabinet.common.VMSystem;
@@ -389,7 +389,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskDao,TaskEntity> implements 
         if(userId!=null){
             qw.eq(TaskEntity::getAssignorId,userId );
         }
-        return this.count(qw);
+        return (int) this.count(qw);
     }
 
 
@@ -415,7 +415,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskDao,TaskEntity> implements 
         }else {
             qw.eq( TaskEntity::getProductTypeId ,VMSystem.TASK_TYPE_SUPPLY  );
         }
-        return this.count(qw);
+        return (int) this.count(qw);
 
     }
 
@@ -435,7 +435,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskDao,TaskEntity> implements 
                 .eq(TaskEntity::getProductTypeId,productionType)
                 .le(TaskEntity::getTaskStatus,VMSystem.TASK_STATUS_PROGRESS);
 
-        return this.count(qw) > 0;
+        return (int) this.count(qw) > 0;
     }
 
     /**

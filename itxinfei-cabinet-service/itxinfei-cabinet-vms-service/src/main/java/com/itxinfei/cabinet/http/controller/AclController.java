@@ -28,22 +28,22 @@ public class AclController {
                                   @RequestParam(value = "password",defaultValue = "") String password ){
         log.info("客户端连接认证"+clientid);
         if(Strings.isNullOrEmpty(clientid )){
-            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
         if(clientid.startsWith("mqtt")){
-            return new ResponseEntity<>(null,HttpStatus.OK);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
         if(clientid.startsWith("monitor")){ //如果是微服务
-            return new ResponseEntity<>(null,HttpStatus.OK);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
         //到售货机表中查询 clientid
         var qw=new LambdaQueryWrapper<VendingMachineEntity>();
         qw.eq(VendingMachineEntity::getClientId,clientid);
         var vm = vmService.getOne(qw);
         if(vm==null){
-            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
-        return new ResponseEntity<>(null,HttpStatus.OK);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
 
@@ -59,14 +59,14 @@ public class AclController {
         log.info("超级用户认证");
         if(clientid.startsWith("mqtt")){
             log.info(clientid+"是超级用户");
-            return new ResponseEntity<>(null,HttpStatus.OK);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
         if(clientid.startsWith("monitor")){ //如果是微服务
             log.info(clientid+"是超级用户");
-            return new ResponseEntity<>(null,HttpStatus.OK);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
         log.info(clientid+"不是超级用户");
-        return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
     }
 
 
@@ -85,25 +85,25 @@ public class AclController {
         log.info("acl发布订阅控制  clientid:"+clientid+"  access:"+access+"  topic:"+topic);
 
         if(Strings.isNullOrEmpty(clientid )){
-            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
         //到售货机表中查询 clientid
         var qw=new LambdaQueryWrapper<VendingMachineEntity>();
         qw.eq(VendingMachineEntity::getClientId,clientid);
         var vm = vmService.getOne(qw);
         if(vm==null){
-            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
         //发布
         if(access==2 && topic.equals("server/"+vm.getInnerCode() )){
-            return new ResponseEntity<>(null,HttpStatus.OK);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
         //订阅
         if(access==1 && topic.equals("vm/"+vm.getInnerCode() )){
-            return new ResponseEntity<>(null,HttpStatus.OK);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
         log.info(clientid+"不能发布订阅消息");
-        return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
 
     }
 

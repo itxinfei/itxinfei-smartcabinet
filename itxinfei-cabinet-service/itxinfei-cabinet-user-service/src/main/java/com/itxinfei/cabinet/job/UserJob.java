@@ -3,9 +3,8 @@ package com.itxinfei.cabinet.job;
 import com.itxinfei.cabinet.common.VMSystem;
 import com.itxinfei.cabinet.entity.UserEntity;
 import com.itxinfei.cabinet.service.UserService;
-import com.xxl.job.core.biz.model.ReturnT;
 import com.xxl.job.core.handler.annotation.XxlJob;
-import com.xxl.job.core.log.XxlJobLogger;
+import com.xxl.job.core.context.XxlJobHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -22,10 +21,9 @@ public class UserJob {
 
     /*
     @XxlJob("testHandler")
-    public ReturnT<String> testHandler(String param) throws Exception {
+    public void testHandler() throws Exception {
 
         log.info("心飞货柜集成xxl-job");
-        return ReturnT.SUCCESS;
     }
     */
 
@@ -43,7 +41,7 @@ public class UserJob {
      * @throws Exception
      */
     @XxlJob("workCountInitJobHandler")
-    public ReturnT<String> workCountInitJobHandler(String param) throws Exception{
+    public void workCountInitJobHandler() throws Exception{
         //查询用户列表
         List<UserEntity> userList = userService.list();
 
@@ -54,11 +52,10 @@ public class UserJob {
                         + LocalDate.now().plusDays(0).format(DateTimeFormatter.ofPattern("yyyyMMdd"))
                         +"."+ user.getRegionId()+"."+user.getRoleCode();
                 redisTemplate.opsForZSet().add(key,user.getId(),0 ) ;
-                XxlJobLogger.log("初始化"+key+":"+user.getId());
+                XxlJobHelper.log("初始化"+key+":"+user.getId());
                 redisTemplate.expire(key, Duration.ofDays(2));
             }
         });
-        return ReturnT.SUCCESS;
     }
 
 }

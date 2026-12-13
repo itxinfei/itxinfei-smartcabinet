@@ -1,6 +1,6 @@
 package com.itxinfei.cabinet.client.emq;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import com.itxinfei.cabinet.client.config.ApplicationContextRegister;
 import com.itxinfei.cabinet.client.config.EmqConfig;
 import com.itxinfei.cabinet.client.config.MsgType;
@@ -14,7 +14,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.jdbc.datasource.init.ScriptUtils;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import javax.sql.DataSource;
 import java.io.File;
 

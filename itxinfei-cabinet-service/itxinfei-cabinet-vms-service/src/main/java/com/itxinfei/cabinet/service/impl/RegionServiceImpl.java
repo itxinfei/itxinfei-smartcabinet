@@ -1,7 +1,7 @@
 package com.itxinfei.cabinet.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.google.common.base.Strings;
 import com.itxinfei.cabinet.dao.RegionDao;
 import com.itxinfei.cabinet.entity.NodeEntity;
@@ -58,7 +58,7 @@ public class RegionServiceImpl extends ServiceImpl<RegionDao, RegionEntity> impl
     public Boolean delete(Long regionId) {
         var qw = new LambdaQueryWrapper<NodeEntity>();
         qw.eq(NodeEntity::getRegionId,regionId);
-        int count = nodeService.count(qw);
+        int count = (int) nodeService.count(qw);
         if(count>0){
             throw new LogicException("区域下存在点位，不能删除");
         }

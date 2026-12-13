@@ -3,7 +3,7 @@ import com.itxinfei.cabinet.feignService.OrderService;
 import com.itxinfei.cabinet.viewmodel.OrderViewModel;
 import com.itxinfei.cabinet.viewmodel.Pager;
 import com.itxinfei.cabinet.viewmodel.RequestPay;
-import feign.hystrix.FallbackFactory;
+import org.springframework.cloud.openfeign.FallbackFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

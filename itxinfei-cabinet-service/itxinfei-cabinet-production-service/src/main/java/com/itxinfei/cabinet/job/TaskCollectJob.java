@@ -8,7 +8,6 @@ import com.itxinfei.cabinet.entity.TaskCollectEntity;
 import com.itxinfei.cabinet.entity.TaskEntity;
 import com.itxinfei.cabinet.service.TaskCollectService;
 import com.itxinfei.cabinet.service.TaskService;
-import com.xxl.job.core.biz.model.ReturnT;
 import com.xxl.job.core.handler.annotation.XxlJob;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -31,7 +30,7 @@ public class TaskCollectJob {
      * @return
      */
     @XxlJob("taskCollectJobHandler")
-    public ReturnT<String> collectTask(String param){
+    public void collectTask(){
 
         var taskCollectEntity=new TaskCollectEntity();
 
@@ -44,7 +43,6 @@ public class TaskCollectJob {
         clearData(start);//先清理汇总表数据
         taskCollectService.save(taskCollectEntity);
         cleanTask();//无效工单处理
-        return ReturnT.SUCCESS;
 
     }
 
@@ -89,7 +87,7 @@ public class TaskCollectJob {
                 .lt( TaskEntity::getUpdateTime,start.plusDays(1) )
                 .eq( TaskEntity::getTaskStatus,taskStatus);
 
-        return taskService.count(qw);
+        return (int) taskService.count(qw);
     }
 
 

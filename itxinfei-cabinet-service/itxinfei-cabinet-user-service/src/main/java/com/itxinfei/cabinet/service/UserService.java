@@ -1,6 +1,6 @@
 package com.itxinfei.cabinet.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.cabinet.entity.UserEntity;
 import com.itxinfei.cabinet.http.viewModel.LoginReq;
 import com.itxinfei.cabinet.http.viewModel.LoginResp;

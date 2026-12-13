@@ -2,7 +2,7 @@ package com.itxinfei.cabinet.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.google.common.base.Strings;
 import com.google.common.collect.Lists;
@@ -135,7 +135,7 @@ public class PolicyServiceImpl extends ServiceImpl<PolicyDao,PolicyEntity> imple
     public Boolean delete(Integer policyId) {
         var qw = new LambdaQueryWrapper<VmPolicyEntity>();
         qw.eq(VmPolicyEntity::getPolicyId,policyId);
-        int count = vmPolicyService.count(qw);
+        int count = (int) vmPolicyService.count(qw);
         if(count > 0){
             throw new LogicException("该策略正在使用");
         }

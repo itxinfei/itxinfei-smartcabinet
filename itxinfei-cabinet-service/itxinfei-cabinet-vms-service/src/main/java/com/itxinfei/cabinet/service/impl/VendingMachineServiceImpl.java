@@ -3,7 +3,7 @@ package com.itxinfei.cabinet.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.google.common.base.Strings;
 import com.google.common.collect.Lists;
@@ -19,7 +19,7 @@ import com.itxinfei.cabinet.http.viewModel.CreateVMReq;
 import com.itxinfei.cabinet.service.*;
 import com.itxinfei.cabinet.utils.JsonUtil;
 import com.itxinfei.cabinet.viewmodel.*;
-import com.xxl.job.core.log.XxlJobLogger;
+import com.xxl.job.core.context.XxlJobHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.elasticsearch.action.index.IndexRequest;
 import org.elasticsearch.action.search.SearchRequest;
@@ -399,7 +399,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,Ven
         LambdaQueryWrapper<VendingMachineEntity> qw = new LambdaQueryWrapper<>();
         qw.eq(VendingMachineEntity::getOwnerId,ownerId);
 
-        return this.count(qw);
+        return (int) this.count(qw);
     }
 
     @Override
@@ -416,7 +416,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,Ven
                 .ne(ChannelEntity::getSkuId, 0L )
                 .le(ChannelEntity::getCurrentCapacity,alertValue);
 
-        return   channelService.count(channelQueryWrapper);
+        return (int) channelService.count(channelQueryWrapper);
 
     }
 
@@ -450,7 +450,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,Ven
 
         try {
             mqttProducer.send(TopicConfig.SUPPLY_TOPIC,2,supplyCfg);
-            XxlJobLogger.log("发送补货数据："+ JsonUtil.serialize(supplyCfg));
+            XxlJobHelper.log("发送补货数据："+ JsonUtil.serialize(supplyCfg));
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
@@ -466,7 +466,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,Ven
                 .eq(ChannelEntity::getSkuId,skuId)
                 .gt(ChannelEntity::getCurrentCapacity,0);
 
-        return channelService.count(qw) > 0;
+        return (int) channelService.count(qw) > 0;
     }
 
     @Override
@@ -613,7 +613,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,Ven
                 .isNotNull(VendingMachineEntity::getInnerCode)
                 .ne(VendingMachineEntity::getInnerCode,"");
 
-        return this.count(qw);
+        return (int) this.count(qw);
     }
 
     /**

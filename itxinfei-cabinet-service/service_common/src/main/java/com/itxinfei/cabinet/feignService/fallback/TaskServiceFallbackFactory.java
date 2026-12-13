@@ -2,7 +2,7 @@ package com.itxinfei.cabinet.feignService.fallback;
 
 import com.itxinfei.cabinet.feignService.TaskService;
 import com.itxinfei.cabinet.viewmodel.UserWork;
-import feign.hystrix.FallbackFactory;
+import org.springframework.cloud.openfeign.FallbackFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

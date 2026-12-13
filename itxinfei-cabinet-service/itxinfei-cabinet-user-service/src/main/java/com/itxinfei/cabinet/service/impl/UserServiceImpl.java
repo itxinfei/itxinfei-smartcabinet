@@ -2,7 +2,7 @@ package com.itxinfei.cabinet.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.google.common.base.Strings;
 import com.itxinfei.cabinet.common.VMSystem;
 import com.itxinfei.cabinet.dao.UserDao;
@@ -54,7 +54,7 @@ public class UserServiceImpl extends ServiceImpl<UserDao,UserEntity> implements 
         LambdaQueryWrapper<UserEntity> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(UserEntity::getRoleCode,"1002");
 
-        return this.count(wrapper);
+        return (int) this.count(wrapper);
     }
 
     @Override
@@ -62,7 +62,7 @@ public class UserServiceImpl extends ServiceImpl<UserDao,UserEntity> implements 
         LambdaQueryWrapper<UserEntity> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(UserEntity::getRoleCode,"1003");
 
-        return this.count(wrapper);
+        return (int) this.count(wrapper);
     }
     @Override
     public Pager<UserEntity> findPage(long pageIndex, long pageSize, String userName,Integer roleId,Boolean isRepair) {
@@ -184,7 +184,7 @@ public class UserServiceImpl extends ServiceImpl<UserDao,UserEntity> implements 
             qw.eq(UserEntity::getRoleId,2);
         }
 
-        return this.count(qw);
+        return (int) this.count(qw);
     }
 
     @Override
