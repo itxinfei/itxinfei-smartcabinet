@@ -242,6 +242,22 @@ consul的控制台地址： http://192.168.200.128:8500/
 
 mysql数据库的用户名与密码：root/root123
 
+### 2.6 仓库目录结构（后端 + 前端同仓）
+
+2026-12-14 起，原独立仓库 `itxinfei-cabinet-admin`（Vue3 运营后台）已合并进本仓，前后端同仓维护：
+
+```
+itxinfei-smartcabinet/
+├── pom.xml                       # 聚合 POM（itxinfei-cabinet-parent）
+├── itxinfei-cabinet-client/      # 对外 feign 客户端
+├── itxinfei-cabinet-common/      # 公共模块
+├── itxinfei-cabinet-service/     # 微服务集合（user / vms / order / task / status / gateway 等）
+├── itxinfei-cabinet-admin-ui/    # 运营管理后台（Vue3 + Vite + Element Plus）
+└── docs/                         # 演示站静态产物
+```
+
+前端启动方式见 [itxinfei-cabinet-admin-ui/README.md](itxinfei-cabinet-admin-ui/README.md)：先 `cd itxinfei-cabinet-admin-ui`，再 `npm install` / `npm run dev`（默认 http://localhost:8081）。
+
 ## License
 
 本项目基于 Apache-2.0 开源协议发布，详见 [LICENSE](LICENSE)。
