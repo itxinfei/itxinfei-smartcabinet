@@ -1,0 +1,55 @@
+name: Build Admin UI
+
+# 前端运营后台（itxinfei-cabinet-admin-ui）的构建校验。
+# 只做 npm ci + build，产物作为工件保留 7 天，不部署——运营后台依赖后端接口，
+# 不适合像 docs/demo 那样发到 Cloudflare Pages（部署仍由 deploy-cf-pages.yml 负责演示站）。
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "itxinfei-cabinet-admin-ui/**"
+      - ".github/workflows/build-admin-ui.yml"
+  pull_request:
+    paths:
+      - "itxinfei-cabinet-admin-ui/**"
+      - ".github/workflows/build-admin-ui.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: build-admin-ui-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: itxinfei-cabinet-admin-ui
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.16.0"
+          cache: npm
+          cache-dependency-path: itxinfei-cabinet-admin-ui/package-lock.json
+
+      # Windows 本地用 npm + --legacy-peer-deps（pnpm 建符号链接会 os error 2），CI 保持一致
+      - name: Install
+        run: npm ci --legacy-peer-deps
+
+      - name: Build
+        run: npm run build:prod
+
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: cabinet-admin-dist
+          path: itxinfei-cabinet-admin-ui/dist
+          retention-days: 7
