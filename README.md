@@ -5,7 +5,7 @@
   <a href="https://gitee.com/itxinfei/itxinfei-smartcabinet/members"><img src="https://gitee.com/itxinfei/itxinfei-smartcabinet/badge/fork.svg?theme=gvp" alt="fork" /></a>
 </p>
 
-> 官网：<https://itxinfei-smartcabinet.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-smartcabinet> · <https://github.com/itxinfei/itxinfei-smartcabinet>
+> 官网：<https://itxinfei-smartcabinet.pages.dev/> ｜ 演示：<https://itxinfei-smartcabinet.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-smartcabinet> · <https://github.com/itxinfei/itxinfei-smartcabinet>
 
 定位：一套智能售货柜运营平台，覆盖设备管理、点位合作、订单支付完整链路，配套运营 / 合作商 / 运维多端与 C 端小程序。
 
