@@ -2,39 +2,55 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>登录 · 心飞货柜</title>
-<script>
-(function(){var K='xinfei:demo:gate:itxinfei-smartcabinet';function ok(){try{var v=JSON.parse(localStorage.getItem(K)||'null');return v&&Date.now()-v.t<43200000}catch(e){return false}}function gate(){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;background:rgba(15,23,42,.14);backdrop-filter:blur(2px) saturate(104%);display:grid;place-items:center;padding:16px;z-index:9"><div style="max-width:420px;width:100%;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(8,14,24,.3);border:1px solid rgba(255,255,255,.7);padding:24px;text-align:center"><p style="font-size:14px;color:#334155;margin:0 0 12px">微信关注公众号「心飞为你飞」，回复 <b>itxinfei-smartcabinet</b> 获取访问码</p><input id="cg" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px" placeholder="访问码"><button id="cb" style="margin-top:12px;width:100%;padding:10px;background:#8D46E7;color:#fff;border:0;border-radius:8px;font-size:14px">进入演示</button><p id="ce" style="color:#dc2626;font-size:12px;margin-top:8px;min-height:16px"></p></div>');var i=document.getElementById('cg'),b=document.getElementById('cb');b.onclick=function(){if(i.value.trim()!=='itxinfei'){document.getElementById('ce').textContent='口令不正确，请确认公众号回复后重试';return}localStorage.setItem(K,JSON.stringify({t:Date.now()}));location.reload()}}document.addEventListener('DOMContentLoaded',function(){if(!ok())gate()})})();
-</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>心飞货柜 · 在线演示</title>
+<meta name="description" content="心飞货柜 在线演示：智能售货柜平台：运营看设备与订单，用户扫码即买，补货员在手机上接补货与报障。 数据为本地虚构，不对接后端。">
+<meta name="robots" content="noindex,nofollow">
+<script src="./assets/gate/demo-gate.js" data-demo-project="itxinfei-smartcabinet" data-demo-title="心飞货柜 · 在线演示" data-demo-code="itxinfei" data-demo-qrcode="./assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞"></script>
 <style>
-:root{--p:#8D46E7;--bg:#f4f6fb;--t:#101010}
-@media(prefers-color-scheme:dark){:root{--bg:#08090a;--t:#e5eef6}}
+:root{--brand:#0891B2;--ink:#0f172a;--muted:#5b6472;--line:rgb(15 23 42/10%);--bg:#f5f6f9}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--t)}
-.box{width:min(420px,92vw);background:#fff;border-radius:14px;padding:32px 28px;box-shadow:0 24px 60px rgba(8,14,24,.12)}
-@media(prefers-color-scheme:dark){.box{background:#101215}}
-.k{font-size:13px;letter-spacing:.14em;color:var(--p)}
-h1{font-size:22px;margin:8px 0 4px}
-.s{font-size:13px;color:rgb(16 16 16/66%);margin:0 0 24px}
-@media(prefers-color-scheme:dark){.s{color:rgb(229 236 246/66%)}}
-label{display:block;font-size:13px;margin:12px 0 6px}
-input{width:100%;padding:10px 12px;border:1px solid rgb(16 16 16/14%);border-radius:8px;font-size:14px}
-@media(prefers-color-scheme:dark){input{background:#101215;border-color:rgb(229 236 246/16%);color:var(--t)}}
-button{width:100%;margin-top:20px;padding:10px;background:var(--p);color:#fff;border:0;border-radius:8px;font-size:14px}
-.n{margin-top:16px;font-size:12px;background:rgb(245 158 11/12%);border:1px solid rgb(245 158 11/30%);border-radius:8px;padding:10px 12px}
+body{margin:0;font:15px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 20px 72px}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.glyph{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em}
+h1{font-size:24px;margin:0}
+.sub{color:var(--muted);margin:6px 0 32px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.card{display:flex;flex-direction:column;gap:8px;padding:22px 20px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .16s,border-color .16s}
+.card:hover{transform:translateY(-2px);border-color:var(--brand)}
+.card h2{font-size:17px;margin:0}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.tag{align-self:flex-start;font-size:11px;letter-spacing:.08em;color:var(--brand);border:1px solid var(--brand);border-radius:999px;padding:2px 9px}
+.go{margin-top:6px;font-size:13px;font-weight:600;color:var(--brand)}
+.foot{margin-top:30px;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body data-demo-standalone="1">
-<div class="box">
-<span class="k">心飞系列 · ITXINFEI SMARTCABINET</span>
-<h1>心飞货柜</h1>
-<p class="s">演示环境 · 账号与密码已预填</p>
-<label for="u">账号</label><input id="u" value="admin" autocomplete="off">
-<label for="p">密码</label><input id="p" type="password" value="123456" autocomplete="off">
-<button id="go">登录</button>
-<div class="n">演示环境 · 心飞软件 · 账号 admin / 密码 123456，数据全部本地虚构</div>
+<div class="wrap">
+  <div class="head"><div class="glyph">CAB</div><h1>心飞货柜 · 在线演示</h1></div>
+  <p class="sub">智能售货柜平台：运营看设备与订单，用户扫码即买，补货员在手机上接补货与报障。</p>
+  <div class="grid">
+    <a class="card" href="./admin/">
+      <span class="tag">平台侧</span>
+      <h2>运营后台</h2>
+      <p>设备、点位、商品、订单与补货调度</p>
+      <span class="go">进入演示 →</span>
+    </a>
+    <a class="card" href="./app/">
+      <span class="tag">用户侧</span>
+      <h2>扫码购小程序</h2>
+      <p>扫码开门、选购、支付与订单</p>
+      <span class="go">进入演示 →</span>
+    </a>
+    <a class="card" href="./device/">
+      <span class="tag">运维侧</span>
+      <h2>补货运维端</h2>
+      <p>补货任务、缺货预警、扫码开门与报障</p>
+      <span class="go">进入演示 →</span>
+    </a>
+  </div>
+  <p class="foot">访问码 itxinfei · 账号 admin / 密码 123456 · 全部为模拟数据，不对接后端</p>
 </div>
-<script>document.getElementById('go').onclick=function(){var b=document.createElement('div');b.innerHTML='<h2>欢迎，admin</h2><p>心飞货柜演示占位：智能柜设备管理与开柜控制，以源码仓库为准，数据全部本地虚构。</p><table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left;padding:8px;border-bottom:1px solid rgb(16 16 16/12%)">模块</th><th style="text-align:left;padding:8px;border-bottom:1px solid rgb(16 16 16/12%)">说明</th></tr><tr><td style="padding:8px">格口管理</td><td style="padding:8px">演示占位条目</td></tr><tr><td style="padding:8px">开柜控制</td><td style="padding:8px">演示占位条目</td></tr></table>';document.body.appendChild(b);this.closest('.box').style.display='none'};</script>
 </body>
 </html>
