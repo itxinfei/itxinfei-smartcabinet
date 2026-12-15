@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://itxinfei-smartcabinet.pages.dev/sitemap.xml
+Sitemap: https://itxinfei.github.io/sitemap-index.xml
