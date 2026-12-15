@@ -1,0 +1,18 @@
+server:
+  port: 9010
+
+spring:
+  application:
+    name: microapp-gateway
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.20.88:8848
+        service: ${spring.application.name}
+        instance-enabled: true
+        prefer-ip-address: true
+      config:
+        server-addr: 192.168.20.88:8848
+        file-extension: yaml

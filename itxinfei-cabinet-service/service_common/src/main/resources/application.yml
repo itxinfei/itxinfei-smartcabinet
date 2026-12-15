@@ -1,0 +1,33 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    loadbalancer:
+      retry:
+        enabled: true
+    nacos:
+      discovery:
+        server-addr: 192.168.20.88:8848
+        service: ${spring.application.name}
+        instance-enabled: true
+        prefer-ip-address: true
+      config:
+        server-addr: 192.168.20.88:8848
+        file-extension: yaml
+# 分布式锁命名空间（原 consul host/port）
+cabinet:
+  distributed-lock:
+    host: 192.168.20.88
+    port: 8080
+mqtt:
+  client:
+    username: admin
+    password: public
+    serverURI: tcp://192.168.20.88:1883
+    clientId: monitor.task.${random.int[1000,9999]}
+    keepAliveInterval: 10 #连接保持检查周期
+    connectionTimeout: 30 #连接超时
+  producer:
+    defaultQos: 2 #消息质量
+    defaultRetained: false #是否是保留消息
+    defaultTopic: topic/test1 #默认主题

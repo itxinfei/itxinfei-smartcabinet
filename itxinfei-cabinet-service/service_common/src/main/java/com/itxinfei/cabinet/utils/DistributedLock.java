@@ -1,97 +1,104 @@
 package com.itxinfei.cabinet.utils;
 
-import com.ecwid.consul.v1.ConsulClient;
-import com.ecwid.consul.v1.kv.model.PutParams;
-import com.ecwid.consul.v1.session.model.NewSession;
-import com.ecwid.consul.v1.session.model.Session;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataAccessException;
+import org.springframework.data.redis.connection.ReturnType;
+import org.springframework.data.redis.core.RedisCallback;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
 import java.time.LocalDateTime;
-import java.util.concurrent.*;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
+/**
+ * 分布式锁：Redis SET NX EX + 令牌校验释放（consul KV session 锁退役，consul 服务器已从 88 下线）
+ * 构造签名保持 (host, port)：host/port 仅作注册地址占位，实际由 SpringContextHolder 取 StringRedisTemplate
+ */
 @Slf4j
 public class DistributedLock{
-    private ConsulClient consulClient;
-    private String sessionId;
+    private final StringRedisTemplate redisTemplate;
     private final CountDownLatch countDownLatch = new CountDownLatch(1);
+    // 释放锁的 Lua：令牌匹配才删（防误删他人锁）
+    private static final String UNLOCK_SCRIPT =
+            "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end";
 
-    /**
-     *
-     * @param consulHost consul的Agent主机名或IP
-     * @param consulPort 端口
-     */
-    public DistributedLock(String consulHost,int consulPort){
-        consulClient = new ConsulClient(consulHost,consulPort);
+    public DistributedLock(String redisHost, int redisPort){
+        this.redisTemplate = SpringContextHolder.getBean(StringRedisTemplate.class);
     }
 
     /**
      * 获取锁
      * @param lockName 锁的名称(key)
-     * @param ttlSeconds 锁的超时时间
+     * @param ttlSeconds 锁的超时时间（Redis EX 自动过期，替代 consul session TTL）
      * @return
      */
     public LockContext getLock(String lockName,int ttlSeconds){
         LockContext lockContext = new LockContext();
         if(ttlSeconds<10 || ttlSeconds > 86400) ttlSeconds = 60;
-        String sessionId = createSession(lockName,ttlSeconds);
-        boolean success = lock(lockName,sessionId);
-        if(!success){
-            countDownLatch.countDown();
-            consulClient.sessionDestroy(sessionId,null);
+        String key = "lock:" + lockName;
+        String token = tokenOf(lockName);
+        Boolean acquired = redisTemplate.opsForValue().setIfAbsent(key, token, ttlSeconds, TimeUnit.SECONDS);
+        if(Boolean.FALSE.equals(acquired)){
             lockContext.setGetLock(false);
-
             return lockContext;
         }
-
-        lockContext.setSession(sessionId);
+        // 后台守时：超时兜底释放（相当于原 consul session TTL 自过期）
+        autoRelease(key, token, ttlSeconds);
+        lockContext.setSession(token);
         lockContext.setGetLock(true);
-
         return lockContext;
     }
 
     /**
-     * 释放锁
+     * 释放锁（sessionId 即令牌）
      */
     private void releaseLock(){
-        releaseLock(sessionId);
+        releaseLock(null);
     }
 
-    public void releaseLock(String sessionId){
+    public void releaseLock(String token){
+        if(token == null) return;
+        String key = keyOfToken(token);
+        try{
+            redisTemplate.execute((RedisCallback<Object>) connection -> {
+                connection.eval(UNLOCK_SCRIPT.getBytes(),
+                        ReturnType.INTEGER, 1,
+                        key.getBytes(),
+                        token.getBytes());
+                return null;
+            });
+        }catch (DataAccessException e){
+            log.error("释放锁失败,taskKey:{}", key, e);
+        }
         countDownLatch.countDown();
-        consulClient.sessionDestroy(sessionId,null);
     }
 
-    private String createSession(String lockName,int ttlSeconds){
-        autoDeregister(ttlSeconds);
-        NewSession session = new NewSession();
-        session.setBehavior(Session.Behavior.DELETE);
-        session.setName("session-"+lockName);
-        session.setLockDelay(1);
-        session.setTtl((ttlSeconds+5) + "s"); //锁时长
-        sessionId = consulClient.sessionCreate(session,null).getValue();
-
-        return sessionId;
-    }
-
-    private void autoDeregister(int timeoutSeconds){
-        ExecutorService executor = Executors.newFixedThreadPool(50);
-        CompletableFuture<Void> future = CompletableFuture.runAsync(()->{
+    private void autoRelease(String key, String token, int ttlSeconds){
+        Thread closer = new Thread(() -> {
             try{
-                countDownLatch.await(timeoutSeconds, TimeUnit.SECONDS);
+                countDownLatch.await(ttlSeconds, TimeUnit.SECONDS);
             }catch (Exception e){
-                log.error("释放锁失败",e);
+                log.error("等待锁释放失败",e);
             }finally{
-                this.releaseLock();
+                try{
+                    redisTemplate.delete(key);
+                }catch (Exception e){
+                    log.error("兜底释放锁失败",e);
+                }
             }
-        },executor);
+        });
+        closer.setDaemon(true);
+        closer.start();
     }
 
-    private boolean lock(String lockName,String sessionId){
-        PutParams putParams = new PutParams();
-        putParams.setAcquireSession(sessionId);
+    private String tokenOf(String lockName){
+        return "lock:" + lockName + ":" + LocalDateTime.now() + ":" + Thread.currentThread().getId();
+    }
 
-        return consulClient.setKVValue(lockName,"lock:"+ LocalDateTime.now(),putParams).getValue();
+    private String keyOfToken(String token){
+        // lock:<lockName>:<now>:<threadId>
+        return "lock:" + token.substring("lock:".length(), token.lastIndexOf(':'));
     }
 
     /**
