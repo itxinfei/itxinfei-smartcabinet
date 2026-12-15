@@ -283,6 +283,34 @@ itxinfei-smartcabinet/
 - **5 项关键技术升级**：XXL-JOB 分片调度、Elasticsearch 订单检索、EMQ 消息统一、MinIO 自建 OSS、微信小程序
 - 设备监控能力由独立开源项目「心飞物控」提供，与本平台对接
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-01.png" alt="运营后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-02.png" alt="运营后台 · 设备列表" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 设备列表</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-app.png" alt="客户端" width="100%">
+</div>
+
+<p align="center"><sub>客户端</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-device.png" alt="补货运维端" width="100%">
+</div>
+
+<p align="center"><sub>补货运维端</sub></p>
+
 ## 边界
 
 - README 中的内网地址（如 `192.168.*`）与账号口令为教学镜像 / 开发环境说明，公网不可达，部署到真实环境前必须替换。
