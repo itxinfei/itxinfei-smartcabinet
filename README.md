@@ -1,6 +1,23 @@
 # 心飞货柜
 
+<p>
+  <a href="https://gitee.com/itxinfei/itxinfei-smartcabinet/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-smartcabinet/badge/star.svg?theme=gvp" alt="star" /></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-smartcabinet/members"><img src="https://gitee.com/itxinfei/itxinfei-smartcabinet/badge/fork.svg?theme=gvp" alt="fork" /></a>
+</p>
+
 > 官网：<https://itxinfei-smartcabinet.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-smartcabinet> · <https://github.com/itxinfei/itxinfei-smartcabinet>
+
+定位：一套智能售货柜运营平台，覆盖设备管理、点位合作、订单支付完整链路，配套运营 / 合作商 / 运维多端与 C 端小程序。
+
+### 痛点与解法
+
+| 你关心的 | 这套怎么解 |
+|---|---|
+| 设备、点位规模上去后单一后台撑不住 | 2.0 拆成运营后台、合作商后台、运营 APP、运维 APP、用户小程序、设备端六大块 |
+| 大量售货机定时任务，Spring Task 扛不住 | XXL-JOB 分布式集群分片调度 |
+| 订单量大，MySQL 查询变慢、扩容难 | Elasticsearch 存订单，完成即不变，查询更快 |
+| 售货机消息端点多、维护成本高 | EMQ 统一微服务通知与设备通信 |
+| 对象存储依赖付费 OSS | MinIO 自建轻量 OSS |
 
 ## 1.系统背景
 
@@ -257,6 +274,20 @@ itxinfei-smartcabinet/
 ```
 
 前端启动方式见 [itxinfei-cabinet-admin-ui/README.md](itxinfei-cabinet-admin-ui/README.md)：先 `cd itxinfei-cabinet-admin-ui`，再 `npm install` / `npm run dev`（默认 http://localhost:8081）。
+
+## 关键数字
+
+以下来自上文的模块拆分与技术升级描述，是工程结构与版本统计，不是性能压测数据：
+
+- **6 大系统块**：运营后台、合作商后台、运营 APP、运维 APP、用户小程序、设备端
+- **5 项关键技术升级**：XXL-JOB 分片调度、Elasticsearch 订单检索、EMQ 消息统一、MinIO 自建 OSS、微信小程序
+- 设备监控能力由独立开源项目「心飞物控」提供，与本平台对接
+
+## 边界
+
+- README 中的内网地址（如 `192.168.*`）与账号口令为教学镜像 / 开发环境说明，公网不可达，部署到真实环境前必须替换。
+- 演示站为静态页面，数据为示例，不连真实设备与支付渠道。
+- 未做生产级压测与安全审计，接真实设备前请自行补齐。
 
 ## License
 
