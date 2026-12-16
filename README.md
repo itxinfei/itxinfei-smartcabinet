@@ -307,6 +307,8 @@ itxinfei-smartcabinet/
 
 <div align="center">
 <img src="docs/screenshots/demo-device.png" alt="补货运维端" width="100%">
+
+<p align="center"><sub>以上截图取自在线演示环境（全假数据，非生产实例）</sub></p>
 </div>
 
 <p align="center"><sub>补货运维端</sub></p>
