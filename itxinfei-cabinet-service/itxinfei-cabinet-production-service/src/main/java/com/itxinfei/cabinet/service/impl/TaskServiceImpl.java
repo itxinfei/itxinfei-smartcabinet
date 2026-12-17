@@ -48,6 +48,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 public class TaskServiceImpl extends ServiceImpl<TaskDao,TaskEntity> implements TaskService{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TaskServiceImpl.class);
     @Autowired
     private RedisTemplate<String,Object> redisTemplate;
 
@@ -275,7 +276,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskDao,TaskEntity> implements 
             result.add(repairTaskInfo);
 
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("getTaskReportInfo", e);
             log.error( "构建工单统计数据失败",e );
         }
 

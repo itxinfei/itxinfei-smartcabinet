@@ -59,6 +59,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 public class OrderServiceImpl extends ServiceImpl<OrderDao,OrderEntity> implements OrderService{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OrderServiceImpl.class);
 
     @Autowired
     private MqttProducer mqttProducer;
@@ -283,7 +284,7 @@ public class OrderServiceImpl extends ServiceImpl<OrderDao,OrderEntity> implemen
             return  pager;
 
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("for", e);
             return Pager.buildEmpty();
 
         }
@@ -329,7 +330,7 @@ public class OrderServiceImpl extends ServiceImpl<OrderDao,OrderEntity> implemen
             return buckets.stream().map( b-> Long.valueOf(b.getKey().toString())   ).collect(Collectors.toList());
 
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("getTop10Sku", e);
             return Lists.newArrayList();
         }
 

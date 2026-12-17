@@ -21,6 +21,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 @Slf4j
 public class EmqMsgCallback implements MqttCallbackExtended {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EmqMsgCallback.class);
     @Autowired
     private EmqClient emqClient;
 
@@ -50,7 +51,7 @@ public class EmqMsgCallback implements MqttCallbackExtended {
     @Override
     public void messageArrived(String topic, MqttMessage mqttMessage) throws Exception {
         CompletableFuture.runAsync(()->{
-            System.out.println(topic);
+            log.info("{}", topic);
             String payload = new String(mqttMessage.getPayload());
 
             String msgType = JSON.parseObject(payload).getString("msgType");

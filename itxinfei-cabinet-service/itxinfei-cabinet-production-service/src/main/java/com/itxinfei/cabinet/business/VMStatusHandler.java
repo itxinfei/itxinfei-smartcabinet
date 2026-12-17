@@ -23,6 +23,7 @@ import java.io.IOException;
 @ProcessType("vmStatus")
 @Slf4j
 public class VMStatusHandler  implements MsgHandler{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(VMStatusHandler.class);
 
 
     @Autowired
@@ -54,7 +55,7 @@ public class VMStatusHandler  implements MsgHandler{
 
                 taskService.createTask(task);//创建工单
             } catch (Exception e) {
-                e.printStackTrace();
+                log.error("if", e);
                 log.error("创建自动维修工单失败  msg is："+jsonMsg);
             }
         }

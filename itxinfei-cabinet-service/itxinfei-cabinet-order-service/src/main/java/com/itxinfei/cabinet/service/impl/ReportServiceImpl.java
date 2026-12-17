@@ -45,6 +45,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @RequiredArgsConstructor
 public class ReportServiceImpl implements ReportService {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ReportServiceImpl.class);
 
     private final OrderCollectService orderCollectService;
     private final OrderService orderService;
@@ -238,7 +239,7 @@ public class ReportServiceImpl implements ReportService {
 
 
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("getCollectByRegion", e);
             log.error("根据区域汇总数据出错",e);
         }
 

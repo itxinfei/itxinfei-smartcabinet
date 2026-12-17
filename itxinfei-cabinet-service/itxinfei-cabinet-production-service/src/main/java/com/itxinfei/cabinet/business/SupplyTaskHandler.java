@@ -21,6 +21,7 @@ import java.util.stream.Collectors;
 @ProcessType("supplyTask")
 @Slf4j
 public class SupplyTaskHandler implements MsgHandler {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SupplyTaskHandler.class);
 
     @Autowired
     private VMService vmService;
@@ -60,7 +61,7 @@ public class SupplyTaskHandler implements MsgHandler {
 
             taskService.createTask(taskViewModel);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("", e);
             log.error( "创建自动补货工单出错"+e.getMessage() );
         }
     }

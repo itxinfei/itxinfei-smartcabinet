@@ -50,6 +50,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,VendingMachineEntity> implements VendingMachineService{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(VendingMachineServiceImpl.class);
 
 
     @Autowired
@@ -452,7 +453,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,Ven
             mqttProducer.send(TopicConfig.SUPPLY_TOPIC,2,supplyCfg);
             XxlJobHelper.log("发送补货数据："+ JsonUtil.serialize(supplyCfg));
         } catch (JsonProcessingException e) {
-            e.printStackTrace();
+            log.error("sendSupplyTask", e);
         }
 
 
@@ -491,7 +492,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,Ven
         try {
             eslClient.index(request, RequestOptions.DEFAULT);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("if", e);
             log.error("保存售货机位置信息失败",e);
             return false;
         }
@@ -546,7 +547,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,Ven
                     vmInfo= JsonUtil.getByJson(h.getSourceAsString(), VmInfoDTO.class);
                     vmInfo.setDistance(  (int)(double)h.getSortValues()[0] );//查询结果距离圆心的长度
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    log.error("if", e);
                 }
                 if(vmInfo!=null){
                     vmInfoList.add(vmInfo);
@@ -555,7 +556,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineDao,Ven
 
             return vmInfoList;
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("if", e);
             return Lists.newArrayList();
         }
     }

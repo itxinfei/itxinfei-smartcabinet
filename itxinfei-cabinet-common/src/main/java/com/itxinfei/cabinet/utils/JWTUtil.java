@@ -17,6 +17,7 @@ import java.util.Base64;
 import java.util.Date;
 
 public class JWTUtil {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JWTUtil.class);
     /**
      * 签发JWT
      *
@@ -68,7 +69,7 @@ public class JWTUtil {
 
             return new VerifyResult(true, 200);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("if", e);
 
             return new VerifyResult(false, 5002);
         }

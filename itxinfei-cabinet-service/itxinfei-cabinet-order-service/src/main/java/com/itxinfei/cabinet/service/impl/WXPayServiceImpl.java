@@ -23,6 +23,7 @@ import java.util.Map;
 @Service
 @Slf4j
 public class WXPayServiceImpl implements WXPayService {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(WXPayServiceImpl.class);
     @Autowired
     private WXConfig wxConfig;
 
@@ -50,7 +51,7 @@ public class WXPayServiceImpl implements WXPayService {
             map.put("trade_type","JSAPI");//交易类型
             map.put("openid",orderEntity.getOpenId());//openId
             String xmlParam  = WXPayUtil.generateSignedXml(map, wxPaySdkConfig.getKey());
-            System.out.println("参数："+xmlParam);
+            log.info("参数：{}", xmlParam);
             //2.发送请求
             WXPayRequest wxPayRequest=new WXPayRequest(wxPaySdkConfig);
             String xmlResult = wxPayRequest.requestWithCert("/pay/unifiedorder", null, xmlParam, false);

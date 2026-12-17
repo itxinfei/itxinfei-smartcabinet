@@ -12,6 +12,11 @@
     <artifactId>itxinfei-cabinet-common</artifactId>
 
     <dependencies>
+        <!-- slf4j：JWTUtil 等工具类引入日志，common 不带 spring-boot-starter，显式声明（版本走父 POM 管理） -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>

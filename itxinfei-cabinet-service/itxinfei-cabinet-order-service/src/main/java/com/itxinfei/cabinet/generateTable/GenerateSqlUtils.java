@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 public class GenerateSqlUtils{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GenerateSqlUtils.class);
 
 
     public static void generate(String name, Map<String, Object> root, String outFile) {
@@ -32,15 +33,15 @@ public class GenerateSqlUtils{
             temp.process(root, out);
 
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("generate", e);
         } catch (TemplateException e) {
-            e.printStackTrace();
+            log.error("generate", e);
         } finally {
             try {
                 if (out != null)
                     out.close();
             } catch (IOException e) {
-                e.printStackTrace();
+                log.error("generate", e);
             }
         }
     }
