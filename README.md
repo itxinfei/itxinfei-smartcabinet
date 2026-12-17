@@ -1,11 +1,52 @@
-# 心飞货柜
+<p align="center"><img src="docs/brand/banner.png" alt="心飞货柜 · ITXINFEI SMART CABINET" width="100%"/></p>
 
-<p>
-  <a href="https://gitee.com/itxinfei/itxinfei-smartcabinet/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-smartcabinet/badge/star.svg?theme=gvp" alt="star" /></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-smartcabinet/members"><img src="https://gitee.com/itxinfei/itxinfei-smartcabinet/badge/fork.svg?theme=gvp" alt="fork" /></a>
+<h1 align="center">心飞货柜 · 智能售货柜运营平台</h1>
+
+<p align="center">
+  <b>覆盖设备管理、点位合作、订单支付、补货运维完整链路，配套运营 / 合作商 / 运维多端与 C 端小程序</b><br/>
+  3 个后端模块、337 个 Java 文件、78 个后台页面、6 大系统端，Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0
 </p>
 
-> 官网：<https://itxinfei-smartcabinet.pages.dev/> ｜ 演示：<https://itxinfei-smartcabinet.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-smartcabinet> · <https://github.com/itxinfei/itxinfei-smartcabinet>
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-smartcabinet/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-smartcabinet/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-smartcabinet/demo/app/"><b>🛒 客户端演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-smartcabinet/demo/device/"><b>🔧 补货运维端演示</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-smartcabinet.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-smartcabinet.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-smartcabinet.pages.dev/demo/app/"><b>🛒 客户端演示</b></a> ·
+  <a href="https://itxinfei-smartcabinet.pages.dev/demo/device/"><b>🔧 补货运维端演示</b></a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-smartcabinet" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-smartcabinet" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-smartcabinet/releases">版本发布</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-smartcabinet/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-smartcabinet/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-smartcabinet/members"><img src="https://gitee.com/itxinfei/itxinfei-smartcabinet/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端与设备；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），三端演示账号均为 <code>admin / 123456</code> 已预填，登录页直接点「登录」即可。完整后端需按「2.6 仓库目录结构」与部署文档本地启动。GitHub Pages 为备用镜像。</sub></p>
+
+---
 
 定位：一套智能售货柜运营平台，覆盖设备管理、点位合作、订单支付完整链路，配套运营 / 合作商 / 运维多端与 C 端小程序。
 
