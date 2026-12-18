@@ -366,7 +366,7 @@ itxinfei-smartcabinet/
 
 ## 开源版与商业交付
 
-> 本仓商业交付方案（模块划分、价格、工期、验收口径与常见问题）：[docs/paid/商业交付方案-smartcabinet.docx](docs/paid/商业交付方案-smartcabinet.docx)
+> 本仓商业交付方案（模块划分、价格、工期、验收口径与常见问题）：[在线查看方案](docs/paid/商业交付方案-smartcabinet.md)　|　[下载 Word 版](docs/paid/商业交付方案-smartcabinet.docx)
 
 Apache-2.0 开源，源码自由使用，不收费。边界那节已经写明：演示站是静态页面，不连真实设备与支付渠道，也没做生产级压测与安全审计。
 
