@@ -11,7 +11,7 @@
     </parent>
 
     <groupId>com.itxinfei.cabinet</groupId>
-    <artifactId>itxinfei-cabinet-parent</artifactId>
+    <artifactId>itxinfei-smartcabinet</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>心飞货柜2.0</name>
