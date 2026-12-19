@@ -3,7 +3,7 @@ package com.itxinfei.cabinet.exception;
 /**
  * 逻辑异常
  *
- * @author Administrator
+ * @author itxinfei
  */
 public class LogicException extends RuntimeException {
     public LogicException(String errorMsg) {

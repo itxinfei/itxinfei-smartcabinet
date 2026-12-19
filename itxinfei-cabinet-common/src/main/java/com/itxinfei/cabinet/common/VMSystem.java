@@ -1,7 +1,7 @@
 package com.itxinfei.cabinet.common;
 
 /**
- * @author Administrator
+ * @author itxinfei
  */
 public class VMSystem {
     /**
