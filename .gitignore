@@ -9,3 +9,8 @@ target/
 !/docs/.nojekyll
 # Cloudflare wrangler 本地部署缓存
 .wrangler/
+
+# --- 本机环境变量（.env.production / .env.development 仍需提交）---
+.env
+.env.local
+.env.*.local
