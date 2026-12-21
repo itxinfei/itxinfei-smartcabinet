@@ -29,3 +29,11 @@ server:
 #      ip:
 #      port: 9980
 #      logretentiondays: 30
+
+# 对象存储：RustFS（S3 兼容，沿用原 MinIO 服务名/端口/凭据，见《部署手册-中间件与数据.md》§2）
+minio:
+  endpoint: http://192.168.20.88:9000
+  accessKey: minioadmin
+  secretKey: itxinfei123
+  bucket: smartcabinet
+  readPath: http://192.168.20.88:9000
