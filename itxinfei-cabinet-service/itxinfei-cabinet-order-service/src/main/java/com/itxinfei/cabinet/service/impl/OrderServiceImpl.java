@@ -28,32 +28,23 @@ import com.itxinfei.cabinet.utils.JsonUtil;
 import com.itxinfei.cabinet.viewmodel.*;
 import lombok.extern.slf4j.Slf4j;
 
-import org.elasticsearch.action.search.SearchRequest;
-import org.elasticsearch.action.search.SearchResponse;
-import org.elasticsearch.client.Request;
-import org.elasticsearch.client.RequestOptions;
-import org.elasticsearch.client.RestHighLevelClient;
-import org.elasticsearch.client.core.CountRequest;
-import org.elasticsearch.client.core.CountResponse;
-import org.elasticsearch.index.query.BoolQueryBuilder;
-import org.elasticsearch.index.query.QueryBuilders;
-import org.elasticsearch.index.query.RangeQueryBuilder;
-import org.elasticsearch.search.SearchHit;
-import org.elasticsearch.search.SearchHits;
-import org.elasticsearch.search.aggregations.*;
-import org.elasticsearch.search.aggregations.bucket.terms.Terms;
-import org.elasticsearch.search.aggregations.bucket.terms.TermsAggregationBuilder;
-import org.elasticsearch.search.aggregations.metrics.ParsedSum;
-import org.elasticsearch.search.builder.SearchSourceBuilder;
+import co.elastic.clients.elasticsearch.ElasticsearchClient;
+import co.elastic.clients.elasticsearch._types.SortOrder;
+import co.elastic.clients.elasticsearch._types.aggregations.Aggregate;
+import co.elastic.clients.elasticsearch._types.query_dsl.Query;
+import co.elastic.clients.elasticsearch.core.SearchResponse;
+import co.elastic.clients.json.JsonData;
+import co.elastic.clients.util.NamedValue;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -74,7 +65,7 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Or
 
 
     @Autowired
-    private RestHighLevelClient esClient;
+    private ElasticsearchClient esClient;
 
 /*
 
@@ -210,47 +201,37 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Or
 
         //1.封装查询条件
 
-        SearchRequest searchRequest=new SearchRequest("order");
-        SearchSourceBuilder sourceBuilder =new SearchSourceBuilder();
-
-        BoolQueryBuilder boolQueryBuilder= QueryBuilders.boolQuery();
+        var bool = new co.elastic.clients.elasticsearch._types.query_dsl.BoolQuery.Builder();
         //订单号查询
         if(!Strings.isNullOrEmpty(orderNo)){
-            boolQueryBuilder.must(  QueryBuilders.termQuery("order_no",orderNo)  );
+            bool.must( m -> m.term( t -> t.field("order_no").value(orderNo) ) );
         }
         //根据openId查询
         if(!Strings.isNullOrEmpty(openId)){
-            boolQueryBuilder.must(  QueryBuilders.termQuery("open_id",openId)  );
+            bool.must( m -> m.term( t -> t.field("open_id").value(openId) ) );
         }
         //时间范围查询
         if(!Strings.isNullOrEmpty( startDate ) &&  !Strings.isNullOrEmpty(endDate) ){
-            RangeQueryBuilder rangeQueryBuilder = QueryBuilders.rangeQuery("update_time");
-            rangeQueryBuilder.gte(startDate );
-            rangeQueryBuilder.lte(endDate);
+            bool.must( rangeQuery("update_time", startDate, endDate) );
         }
-
-        sourceBuilder.from((pageIndex-1)* pageSize);
-        sourceBuilder.size(pageSize);
-
-        sourceBuilder.trackTotalHits(true);
-        sourceBuilder.query(boolQueryBuilder);
-        searchRequest.source(sourceBuilder);
 
         //2.封装查询结果
 
         try {
-            SearchResponse searchResponse = esClient.search(searchRequest, RequestOptions.DEFAULT);
-            SearchHits hits = searchResponse.getHits();
-            SearchHit[] searchHits = hits.getHits();
+            SearchResponse<Map> searchResponse = esClient.search( s -> s
+                            .index("order")
+                            .query( q -> q.bool( bool.build() ) )
+                            .from((pageIndex-1)* pageSize)
+                            .size(pageSize)
+                            .trackTotalHits( t -> t.enabled(true) ),
+                    Map.class);
 
             List<OrderViewModel> orderList=Lists.newArrayList();
 
-            for(SearchHit hit:searchHits){
+            for(var hit:searchResponse.hits().hits()){
 
-                String hitResult = hit.getSourceAsString();
+                JsonNode jsonNode = JsonUtil.getTreeNode( JsonUtil.serialize( hit.source() ) );
                 OrderViewModel order=new OrderViewModel();
-
-                JsonNode jsonNode = JsonUtil.getTreeNode(hitResult);
                 order.setId(jsonNode.findPath("id").asLong());
                 order.setStatus(jsonNode.findPath("status").asInt());
                 order.setBill(jsonNode.findPath("bill").asInt());
@@ -278,12 +259,12 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Or
 
             Pager<OrderViewModel> pager=new Pager<>();
             pager.setCurrentPageRecords(orderList);
-            pager.setTotalCount( hits.getTotalHits().value );
-            pager.setPageSize( searchHits.length );
+            pager.setTotalCount( searchResponse.hits().total() == null ? 0L : searchResponse.hits().total().value() );
+            pager.setPageSize( searchResponse.hits().hits().size() );
             pager.setPageIndex(pageIndex);
             return  pager;
 
-        } catch (IOException e) {
+        } catch (Exception e) {
             log.error("for", e);
             return Pager.buildEmpty();
 
@@ -294,46 +275,40 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Or
     @Override
     public List<Long> getTop10Sku(Integer businessId) {
 
-        //1.查询条件封装
-        SearchRequest searchRequest=new SearchRequest("order");
-        SearchSourceBuilder sourceBuilder=new SearchSourceBuilder();
-
         //查询条件  最近三个月
-        RangeQueryBuilder rangeQueryBuilder=QueryBuilders.rangeQuery("update_time");
-        rangeQueryBuilder.gte( LocalDateTime.now().plusMonths(-3).format( DateTimeFormatter.ISO_DATE_TIME  )  );
-        rangeQueryBuilder.lte( LocalDateTime.now().format( DateTimeFormatter.ISO_DATE_TIME  )  );
-
-        BoolQueryBuilder boolQueryBuilder=QueryBuilders.boolQuery();
-
-        boolQueryBuilder.must(rangeQueryBuilder);
-        boolQueryBuilder.must(QueryBuilders.termQuery( "business_id",businessId ) );//商圈
-
-        sourceBuilder.query(boolQueryBuilder);
-
-        AggregationBuilder orderAgg = AggregationBuilders.terms("sku").field("sku_id")
-                .subAggregation(AggregationBuilders.count("count").field("sku_id"))
-                .order(BucketOrder.aggregation("count", false))
-                .size(10);
-        sourceBuilder.aggregation(orderAgg);
-        searchRequest.source(sourceBuilder);
-
-        //2.结果的封装
+        String from = LocalDateTime.now().plusMonths(-3).format( DateTimeFormatter.ISO_DATE_TIME  );
+        String to   = LocalDateTime.now().format( DateTimeFormatter.ISO_DATE_TIME  );
 
         try {
-            SearchResponse searchResponse = esClient.search(searchRequest, RequestOptions.DEFAULT);
-            Aggregations aggregations = searchResponse.getAggregations();
-            if(aggregations==null ) return  Lists.newArrayList();
+            var resp = esClient.search( s -> s
+                            .index("order")
+                            .query( q -> q.bool( b -> b
+                                    .must( rangeQuery("update_time", from, to) )
+                                    //商圈
+                                    .must( m -> m.term( t -> t.field("business_id").value(businessId) ) ) ))
+                            //按 sku_id 聚合，取命中数前 10
+                            .aggregations("sku", a -> a.terms(t -> t.field("sku_id")
+                                    .size(10)
+                                    .order(List.of(NamedValue.of("_count", SortOrder.Desc)))))
+                            .size(0),
+                    Map.class);
 
-            var terms = (Terms)aggregations.get("sku");
-            var buckets = terms.getBuckets();
+            Aggregate aggregate = resp.aggregations().get("sku");
+            if(aggregate == null) return Lists.newArrayList();
 
-            return buckets.stream().map( b-> Long.valueOf(b.getKey().toString())   ).collect(Collectors.toList());
+            //sku_id 为数值字段时返回 lterms，字符串字段时返回 sterms，两者桶类型不同，分别取 key
+            List<Long> keys = new ArrayList<>();
+            if(aggregate.isLterms()){
+                aggregate.lterms().buckets().array().forEach( b -> keys.add( b.key() ) );
+            }else if(aggregate.isSterms()){
+                aggregate.sterms().buckets().array().forEach( b -> keys.add( Long.valueOf( b.key().stringValue() ) ) );
+            }
+            return keys;
 
-        } catch (IOException e) {
+        } catch (Exception e) {
             log.error("getTop10Sku", e);
             return Lists.newArrayList();
         }
-
     }
 
 
@@ -346,41 +321,35 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Or
      */
     @Override
     public Long getAmount(Integer partnerId, String innerCode,LocalDateTime start, LocalDateTime end){
-        SearchRequest searchRequest = new SearchRequest("order");
-        SearchSourceBuilder sourceBuilder = new SearchSourceBuilder();
-        RangeQueryBuilder rangeQueryBuilder = QueryBuilders.rangeQuery("create_time");
-        rangeQueryBuilder.gte(start);
-        rangeQueryBuilder.lte(end);
-        BoolQueryBuilder boolQueryBuilder = QueryBuilders.boolQuery();
-        boolQueryBuilder.filter(rangeQueryBuilder);
-        if(partnerId != null && partnerId > 0){
-            //搜索特定合作商
-            boolQueryBuilder.filter(QueryBuilders.termQuery("owner_id",partnerId));
-        }
-        if(!Strings.isNullOrEmpty(innerCode)){
-            boolQueryBuilder.filter(QueryBuilders.termQuery("inner_code",innerCode));
-        }
-        //只对支付成功的订单做统计
-        boolQueryBuilder.filter(QueryBuilders.termQuery("pay_status", VMSystem.PAY_STATUS_PAYED));
-        sourceBuilder.query(boolQueryBuilder);
-        sourceBuilder.size(0);
+        String field = (partnerId != null && partnerId > 0) ? "bill" : "amount";
 
-        AggregationBuilder orderAgg = null;
-        if(partnerId != null && partnerId > 0) {
-            orderAgg = AggregationBuilders.sum("sum").field("bill");
-        }else {
-            orderAgg = AggregationBuilders.sum("sum").field("amount");
-        }
-
-        sourceBuilder.aggregation(orderAgg);
-        searchRequest.source(sourceBuilder);
         try {
-            SearchResponse searchResponse = esClient.search(searchRequest, RequestOptions.DEFAULT);
-            var aggregations = searchResponse.getAggregations();
-            if(aggregations == null) return 0L;
-            Double value = ((ParsedSum)aggregations.get("sum")).getValue();
-            return value.longValue();
-        } catch (IOException e) {
+            var resp = esClient.search( s -> s
+                            .index("order")
+                            .query( q -> q.bool( b -> {
+                                b.filter( rangeQuery("create_time",
+                                        start.format(DateTimeFormatter.ISO_DATE_TIME),
+                                        end.format(DateTimeFormatter.ISO_DATE_TIME)) );
+                                if(partnerId != null && partnerId > 0){
+                                    //搜索特定合作商
+                                    b.filter(f -> f.term(t -> t.field("owner_id").value(partnerId)));
+                                }
+                                if(!Strings.isNullOrEmpty(innerCode)){
+                                    b.filter(f -> f.term(t -> t.field("inner_code").value(innerCode)));
+                                }
+                                //只对支付成功的订单做统计
+                                b.filter(f -> f.term(t -> t.field("pay_status").value(VMSystem.PAY_STATUS_PAYED)));
+                                return b;
+                            }))
+                            .size(0)
+                            .aggregations("sum", a -> a.sum(su -> su.field(field))),
+                    Map.class);
+
+            Aggregate aggregate = resp.aggregations().get("sum");
+            if(aggregate == null || !aggregate.isSum()) return 0L;
+            return (long)(double) aggregate.sum().value();
+
+        } catch (Exception e) {
             log.error("检索订单失败",e);
             return 0L;
         }
@@ -416,7 +385,17 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Or
         }
     }
 
-
+    /**
+     * ES 9.x range 查询构造（替代原 QueryBuilders.rangeQuery）
+     *
+     * @param field    字段名
+     * @param gte      起始值（含）
+     * @param lte      结束值（含）
+     */
+    private static Query rangeQuery(String field, Object gte, Object lte) {
+        return Query.of(q -> q.range(r -> r.untyped(u ->
+                u.field(field).gte(JsonData.of(gte)).lte(JsonData.of(lte)))));
+    }
 
 
 }

@@ -12,6 +12,11 @@
     <artifactId>itxinfei-cabinet-service-common</artifactId>
 
     <dependencies>
+        <!-- Elasticsearch 9.x 客户端：版本由根 POM dependencyManagement 管理 -->
+        <dependency>
+            <groupId>co.elastic.clients</groupId>
+            <artifactId>elasticsearch-java</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>

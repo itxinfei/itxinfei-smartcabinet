@@ -16,23 +16,6 @@
             <artifactId>itxinfei-cabinet-service-common</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
-        <!--es相关依赖-->
-        <dependency>
-            <groupId>org.elasticsearch.client</groupId>
-            <artifactId>elasticsearch-rest-high-level-client</artifactId>
-            <version>${es7.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.elasticsearch</groupId>
-            <artifactId>elasticsearch</artifactId>
-            <version>${es7.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.elasticsearch.client</groupId>
-            <artifactId>elasticsearch-rest-client</artifactId>
-            <version>${es7.version}</version>
-        </dependency>
-        <!--es相关依赖结束-->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>

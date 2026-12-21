@@ -10,7 +10,7 @@ import com.itxinfei.cabinet.exception.LogicException;
 import com.itxinfei.cabinet.service.VendingMachineService;
 import com.itxinfei.cabinet.service.VmTypeService;
 import com.itxinfei.cabinet.viewmodel.Pager;
-import org.elasticsearch.common.Strings;
+import com.google.common.base.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

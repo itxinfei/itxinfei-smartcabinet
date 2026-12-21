@@ -31,3 +31,8 @@ mqtt:
     defaultQos: 2 #消息质量
     defaultRetained: false #是否是保留消息
     defaultTopic: topic/test1 #默认主题
+
+# Elasticsearch 9.x 客户端地址（elasticsearch-java），Bean 定义见 ElasticsearchConfig
+xinfei:
+  elasticsearch:
+    uris: http://192.168.20.88:9200

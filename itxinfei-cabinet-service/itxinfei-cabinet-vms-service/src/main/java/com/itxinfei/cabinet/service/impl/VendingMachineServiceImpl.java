@@ -21,19 +21,12 @@ import com.itxinfei.cabinet.utils.JsonUtil;
 import com.itxinfei.cabinet.viewmodel.*;
 import com.xxl.job.core.context.XxlJobHelper;
 import lombok.extern.slf4j.Slf4j;
-import org.elasticsearch.action.index.IndexRequest;
-import org.elasticsearch.action.search.SearchRequest;
-import org.elasticsearch.action.search.SearchResponse;
-import org.elasticsearch.client.RequestOptions;
-import org.elasticsearch.client.RestHighLevelClient;
-import org.elasticsearch.common.geo.GeoDistance;
-import org.elasticsearch.common.unit.DistanceUnit;
-import org.elasticsearch.index.query.BoolQueryBuilder;
-import org.elasticsearch.index.query.GeoDistanceQueryBuilder;
-import org.elasticsearch.search.SearchHits;
-import org.elasticsearch.search.builder.SearchSourceBuilder;
-import org.elasticsearch.search.sort.GeoDistanceSortBuilder;
-import org.elasticsearch.search.sort.SortOrder;
+import co.elastic.clients.elasticsearch.ElasticsearchClient;
+import co.elastic.clients.elasticsearch._types.DistanceUnit;
+import co.elastic.clients.elasticsearch._types.GeoDistanceType;
+import co.elastic.clients.elasticsearch._types.GeoLocation;
+import co.elastic.clients.elasticsearch._types.SortMode;
+import co.elastic.clients.elasticsearch._types.SortOrder;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -41,7 +34,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.interceptor.TransactionAspectSupport;
 
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -84,7 +76,7 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Ve
 //    private Sender sender;
 
     @Autowired
-    private RestHighLevelClient eslClient;
+    private ElasticsearchClient eslClient;
 
 
     @Override
@@ -479,19 +471,16 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Ve
         }
 
         //向es中存入
-        IndexRequest request=new IndexRequest("vm");
-        request.id( vmDistance.getInnerCode() );
-        request.source(
-            "addr",vmEntity.getNode().getAddr(),
-            "innerCode",vmDistance.getInnerCode() ,
-            "nodeName",vmEntity.getNode().getName(),
-            "typeName",vmEntity.getType().getName(),
-            "location",vmDistance.getLat()+","+vmDistance.getLon()
-        );
+        Map<String,Object> document = new HashMap<>();
+        document.put("addr", vmEntity.getNode().getAddr());
+        document.put("innerCode", vmDistance.getInnerCode());
+        document.put("nodeName", vmEntity.getNode().getName());
+        document.put("typeName", vmEntity.getType().getName());
+        document.put("location", vmDistance.getLat()+","+vmDistance.getLon());
 
         try {
-            eslClient.index(request, RequestOptions.DEFAULT);
-        } catch (IOException e) {
+            eslClient.index( i -> i.index("vm").id(vmDistance.getInnerCode()).document(document) );
+        } catch (Exception e) {
             log.error("if", e);
             log.error("保存售货机位置信息失败",e);
             return false;
@@ -509,53 +498,49 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Ve
     @Override
     public List<VmInfoDTO> search(VmSearch vmSearch) {
 
-        //1.封装查询条件
+        //1.封装查询条件：以经纬度为圆心、distance 为半径（沿用原单位 km）
+        GeoLocation center = GeoLocation.of(g -> g.latlon(l ->
+                l.lat(vmSearch.getLat()).lon(vmSearch.getLon())));
 
-        SearchRequest searchRequest=new SearchRequest("vm");
-        SearchSourceBuilder sourceBuilder=new SearchSourceBuilder();
+        var distanceQuery = co.elastic.clients.elasticsearch._types.query_dsl.Query.of(q -> q
+                .geoDistance(g -> g.field("location")
+                        .distance(vmSearch.getDistance() + "km")//设置半径
+                        .location(center)//设置圆心
+                        .distanceType(GeoDistanceType.Arc)));
 
-        GeoDistanceQueryBuilder geoDistanceQueryBuilder=new GeoDistanceQueryBuilder("location");
-        geoDistanceQueryBuilder.distance(vmSearch.getDistance(), DistanceUnit.DEFAULT);//设置半径
-        geoDistanceQueryBuilder.point(vmSearch.getLat(),vmSearch.getLon());//设置圆心
-
-        //排序（由近到远）
-        GeoDistanceSortBuilder geoDistanceSortBuilder=new GeoDistanceSortBuilder("location",vmSearch.getLat(),vmSearch.getLon());
-        geoDistanceSortBuilder.unit(DistanceUnit.DEFAULT);
-        geoDistanceSortBuilder.order(SortOrder.ASC);
-        geoDistanceSortBuilder.geoDistance(GeoDistance.ARC );//  GeoDistance.PLANE 快，精准度低
-
-        BoolQueryBuilder boolQueryBuilder=new BoolQueryBuilder();
-        boolQueryBuilder.must(geoDistanceQueryBuilder);
-
-        sourceBuilder.query(boolQueryBuilder);
-        sourceBuilder.sort(geoDistanceSortBuilder);//排序
-        searchRequest.source(sourceBuilder);
-
-
-        //2.封装查询结果
+        //排序（由近到远，ARC 精准度优先）
+        var distanceSort = co.elastic.clients.elasticsearch._types.SortOptions.of(o -> o
+                .geoDistance(g -> g.field("location")
+                        .location(center)
+                        .order(SortOrder.Asc)
+                        .unit(DistanceUnit.Kilometers)
+                        .mode(SortMode.Min)
+                        .distanceType(GeoDistanceType.Arc)));
 
         try {
-            SearchResponse searchResponse = eslClient.search(searchRequest, RequestOptions.DEFAULT);
-            SearchHits hits = searchResponse.getHits();
-            if(hits.getTotalHits().value<=0){
+            var resp = eslClient.search(s -> s
+                            .index("vm")
+                            .query(q -> q.bool(b -> b.must(distanceQuery)))
+                            .sort(distanceSort),
+                    Map.class);
+
+            if(resp.hits().total() == null || resp.hits().total().value() <= 0){
                 return Lists.newArrayList();
             }
+
+            //2.封装查询结果
             List<VmInfoDTO> vmInfoList= Lists.newArrayList();
-            Arrays.stream(hits.getHits()).forEach( h->{
-                VmInfoDTO vmInfo=null;
-                try {
-                    vmInfo= JsonUtil.getByJson(h.getSourceAsString(), VmInfoDTO.class);
-                    vmInfo.setDistance(  (int)(double)h.getSortValues()[0] );//查询结果距离圆心的长度
-                } catch (IOException e) {
-                    log.error("if", e);
+            for(var h : resp.hits().hits()){
+                VmInfoDTO vmInfo = JsonUtil.getByJson(JsonUtil.serialize(h.source()), VmInfoDTO.class);
+                if(h.sort()!=null && !h.sort().isEmpty()){
+                    //查询结果距离圆心的长度
+                    vmInfo.setDistance( (int)(double)h.sort().get(0).doubleValue() );
                 }
-                if(vmInfo!=null){
-                    vmInfoList.add(vmInfo);
-                }
-            });
+                vmInfoList.add(vmInfo);
+            }
 
             return vmInfoList;
-        } catch (IOException e) {
+        } catch (Exception e) {
             log.error("if", e);
             return Lists.newArrayList();
         }

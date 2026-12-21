@@ -11,24 +11,17 @@ import com.itxinfei.cabinet.viewmodel.BarCharCollect;
 import com.itxinfei.cabinet.viewmodel.Pager;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.elasticsearch.action.search.SearchRequest;
-import org.elasticsearch.action.search.SearchResponse;
-import org.elasticsearch.client.RequestOptions;
-import org.elasticsearch.client.RestHighLevelClient;
-import org.elasticsearch.common.Strings;
-import org.elasticsearch.index.query.BoolQueryBuilder;
-import org.elasticsearch.index.query.QueryBuilders;
-import org.elasticsearch.search.aggregations.*;
-import org.elasticsearch.search.aggregations.bucket.terms.ParsedStringTerms;
-import org.elasticsearch.search.aggregations.bucket.terms.Terms;
-import org.elasticsearch.search.aggregations.bucket.terms.TermsAggregationBuilder;
-import org.elasticsearch.search.aggregations.metrics.ParsedSum;
-import org.elasticsearch.search.builder.SearchSourceBuilder;
+import co.elastic.clients.elasticsearch.ElasticsearchClient;
+import co.elastic.clients.elasticsearch._types.SortOrder;
+import co.elastic.clients.elasticsearch._types.aggregations.Aggregate;
+import co.elastic.clients.elasticsearch._types.aggregations.MultiBucketBase;
+import co.elastic.clients.json.JsonData;
+import co.elastic.clients.util.NamedValue;
+import com.google.common.base.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
@@ -49,7 +42,7 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Re
 
     private final OrderCollectService orderCollectService;
     private final OrderService orderService;
-    private final RestHighLevelClient esClient;
+    private final ElasticsearchClient esClient;
 
     @Override
     public Pager<OrderCollectEntity> getPartnerCollect(Long pageIndex, Long pageSize, String name, LocalDate start, LocalDate end) {
@@ -200,50 +193,71 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Re
     @Override
     public BarCharCollect getCollectByRegion(LocalDate start, LocalDate end) {
 
-        SearchRequest searchRequest=new SearchRequest("order");
-        SearchSourceBuilder sourceBuilder=new SearchSourceBuilder();
-        BoolQueryBuilder boolQueryBuilder = QueryBuilders.boolQuery();
-
-        boolQueryBuilder.filter( QueryBuilders.rangeQuery("create_time").gte( start ).lte(end) );
-        boolQueryBuilder.filter( QueryBuilders.termQuery( "pay_status",VMSystem.PAY_STATUS_PAYED ) );
-        sourceBuilder.query(boolQueryBuilder );
-        sourceBuilder.size(0);//不需要查询具体的数据
-
-        AggregationBuilder regionAgg = AggregationBuilders.terms("region")
-                .field("region_name")
-                .subAggregation(AggregationBuilders.sum("amount_sum").field("amount"))
-                .order(BucketOrder.aggregation("amount_sum", false))
-                .size(30);
-
-        sourceBuilder.aggregation(regionAgg);
-        searchRequest.source(sourceBuilder);
-
-
         var result=new BarCharCollect();
         try {
-            SearchResponse searchResponse = esClient.search(searchRequest, RequestOptions.DEFAULT);
+            var resp = esClient.search( s -> s
+                            .index("order")
+                            .query( q -> q.bool( b -> b
+                                    .filter( rangeQuery("create_time",
+                                            start.format(DateTimeFormatter.ISO_LOCAL_DATE),
+                                            end.format(DateTimeFormatter.ISO_LOCAL_DATE)) )
+                                    .filter( f -> f.term(t -> t.field("pay_status").value(VMSystem.PAY_STATUS_PAYED)) ) ))
+                            .size(0)//不需要查询具体的数据
+                            //按区域聚合，取金额合计前 30；子聚合挂在 Aggregation 容器上（terms(...) 返回 ContainerBuilder）
+                            .aggregations("region", a -> {
+                                var regionAgg = a.terms(t -> t.field("region_name")
+                                        .size(30)
+                                        .order(List.of(NamedValue.of("amount_sum", SortOrder.Desc))));
+                                return regionAgg.aggregations("amount_sum",
+                                        sa -> sa.sum(sm -> sm.field("amount")));
+                            }),
+                    Map.class);
 
-            Aggregations aggregations = searchResponse.getAggregations();
-            if(aggregations==null) return  result;
-            var term= (ParsedStringTerms)aggregations.get("region");
-            var buckets = term.getBuckets();
-            if(buckets.size()<=0) return  result;
+            Aggregate aggregate = resp.aggregations().get("region");
+            if(aggregate == null) return result;
+
+            //region_name 为字符串字段时返回 sterms，数值字段时返回 lterms，两者桶类型不同，分别取 key
+            record RegionAmount(String region, double amount) {}
+            List<RegionAmount> rows = new java.util.ArrayList<>();
+            if(aggregate.isLterms()){
+                aggregate.lterms().buckets().array()
+                        .forEach( b -> rows.add( new RegionAmount( b.keyAsString(), sumValue(b) ) ) );
+            }else if(aggregate.isSterms()){
+                aggregate.sterms().buckets().array()
+                        .forEach( b -> rows.add( new RegionAmount( b.key().stringValue(), sumValue(b) ) ) );
+            }
+            if(rows.isEmpty()) return  result;
 
             //柱状图数据封装
-            buckets.stream().forEach( b->{
-                result.getXAxis().add( b.getKeyAsString() );
-                var sumAgg= (ParsedSum)b.getAggregations().get("amount_sum");
-                Double value= sumAgg.getValue();
-                result.getSeries().add(  value.intValue() );
+            rows.forEach( r->{
+                result.getXAxis().add( r.region() );
+                result.getSeries().add( Double.valueOf( r.amount() ).intValue() );
             } );
 
 
-        } catch (IOException e) {
+        } catch (Exception e) {
             log.error("getCollectByRegion", e);
             log.error("根据区域汇总数据出错",e);
         }
 
         return result;
+    }
+
+    /**
+     * 取桶内 amount_sum 子聚合值，缺失按 0 处理
+     */
+    private static double sumValue(MultiBucketBase bucket) {
+        Aggregate sumAgg = bucket.aggregations().get("amount_sum");
+        return (sumAgg != null && sumAgg.isSum()) ? sumAgg.sum().value() : 0d;
+    }
+
+    /**
+     * ES 9.x range 查询构造（替代原 QueryBuilders.rangeQuery）
+     */
+    private static co.elastic.clients.elasticsearch._types.query_dsl.Query rangeQuery(String field, Object gte, Object lte) {
+        return co.elastic.clients.elasticsearch._types.query_dsl.Query.of(q ->
+                q.range(r -> r.untyped(u ->
+                        u.field(field).gte(JsonData.of(gte)).lte(JsonData.of(lte)))));
     }
 
 

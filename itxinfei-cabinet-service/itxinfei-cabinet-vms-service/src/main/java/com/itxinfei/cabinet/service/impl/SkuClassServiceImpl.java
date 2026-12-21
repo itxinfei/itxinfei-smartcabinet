@@ -7,7 +7,7 @@ import com.itxinfei.cabinet.dao.SkuClassDao;
 import com.itxinfei.cabinet.entity.SkuClassEntity;
 import com.itxinfei.cabinet.service.SkuClassService;
 import com.itxinfei.cabinet.viewmodel.Pager;
-import org.elasticsearch.common.Strings;
+import com.google.common.base.Strings;
 import org.springframework.stereotype.Service;
 
 @Service
