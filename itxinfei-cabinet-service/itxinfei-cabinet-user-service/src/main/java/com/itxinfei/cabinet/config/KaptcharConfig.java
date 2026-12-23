@@ -37,7 +37,7 @@ public class KaptcharConfig {
         // 验证码长度
         properties.setProperty("kaptcha.textproducer.char.length", "4");
         // 字体
-        properties.setProperty("kaptcha.textproducer.font.names", "宋体,楷体,微软雅黑");
+        properties.setProperty("kaptcha.textproducer.font.names", "Noto Sans SC");
         Config config = new Config(properties);
         defaultKaptcha.setConfig(config);
 

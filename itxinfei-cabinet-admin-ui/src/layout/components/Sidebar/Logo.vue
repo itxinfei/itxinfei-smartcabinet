@@ -67,7 +67,7 @@ const sideTheme = computed(() => settingsStore.sideTheme);
       font-weight: 600;
       line-height: 50px;
       font-size: 14px;
-      font-family: Avenir, Helvetica Neue, Arial, Helvetica, sans-serif;
+      font-family: 'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
       vertical-align: middle;
     }
   }
