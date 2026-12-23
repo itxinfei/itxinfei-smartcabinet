@@ -160,7 +160,7 @@ const end = dayjs().endOf('day').format('YYYY.MM.DD');
     .count {
       height: 20px;
       font-size: 14px;
-      font-family: PingFangSC-Regular, PingFang SC;
+      font-family: 'Noto Sans SC', PingFangSC-Regular, PingFang SC;
       font-weight: 400;
       color: #737589;
       line-height: 20px;

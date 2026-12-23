@@ -89,7 +89,7 @@ const pieChartOption = ref({
 .partner-node-collect .body .collect .count{
     height: 33px;
     font-size: 24px;
-    font-family: PingFangSC-Semibold,PingFang SC;
+    font-family: 'Noto Sans SC', PingFangSC-Semibold, PingFang SC;
     font-weight: 600;
     color: #072074;
     line-height: 33px
@@ -103,7 +103,7 @@ const pieChartOption = ref({
     height: 17px;
     margin-top: 6px;
     font-size: 12px;
-    font-family: PingFangSC-Regular,PingFang SC;
+    font-family: 'Noto Sans SC', PingFangSC-Regular, PingFang SC;
     font-weight: 400;
     color: #000412;
     line-height: 17px

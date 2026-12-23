@@ -108,7 +108,7 @@ const orderCount = () => {
         .num {
           height: 50px;
           font-size: 36px;
-          font-family: PingFangSC-Semibold, PingFang SC;
+          font-family: 'Noto Sans SC', PingFangSC-Semibold, PingFang SC;
           font-weight: 600;
           line-height: 50px;
           text-shadow: 2px 4px 7px rgba(85, 132, 255, 0.5);
@@ -118,7 +118,7 @@ const orderCount = () => {
           height: 17px;
           margin-top: 3px;
           font-size: 12px;
-          font-family: PingFangSC-Regular, PingFang SC;
+          font-family: 'Noto Sans SC', PingFangSC-Regular, PingFang SC;
           font-weight: 400;
           color: #91a7dc;
           line-height: 17px;

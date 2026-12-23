@@ -1,50 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="XINFEI CABINET 分层架构">
   <rect width="1200" height="760" rx="20" fill="#14161A"/>
   <g>
-    <text x="48" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#67E8F9" letter-spacing="3">XINFEI CABINET</text>
-    <text x="209" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">SPRING BOOT 4.0.10 · JDK 25 · 六端</text>
+    <text x="48" y="72" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#67E8F9" letter-spacing="3">XINFEI CABINET</text>
+    <text x="209" y="72" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">SPRING BOOT 4.0.10 · JDK 25 · 六端</text>
     <line x1="48" y1="92" x2="1152" y2="92" stroke="#2A2F38" stroke-width="1"/>
   </g>
   <g>
     <rect x="48" y="116" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
-    <text x="76" y="158" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">端侧</text>
-    <text x="76" y="188" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">运营后台 · 合作商后台 · 运营 APP · 运维 APP · 用户小程序 · 设备端</text>
+    <text x="76" y="158" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">端侧</text>
+    <text x="76" y="188" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">运营后台 · 合作商后台 · 运营 APP · 运维 APP · 用户小程序 · 设备端</text>
   </g>
   <g>
     <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
-    <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">服务层</text>
-    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-cabinet-service　六端共用后端</text>
+    <text x="76" y="270" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">服务层</text>
+    <text x="76" y="300" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-cabinet-service　六端共用后端</text>
   </g>
   <g>
     <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
-    <text x="76" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">设备侧</text>
-    <text x="76" y="412" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-cabinet-client　开门 / 出货 / 状态上报</text>
+    <text x="76" y="382" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">设备侧</text>
+    <text x="76" y="412" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-cabinet-client　开门 / 出货 / 状态上报</text>
   </g>
   <g>
     <rect x="48" y="452" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
-    <text x="76" y="494" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">共享层</text>
-    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-cabinet-common</text>
+    <text x="76" y="494" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">共享层</text>
+    <text x="76" y="524" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-cabinet-common</text>
   </g>
   <g>
     <rect x="48" y="564" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
-    <text x="76" y="606" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">数据与中间件</text>
-    <text x="76" y="636" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">MySQL · Redis · Elasticsearch · MinIO · EMQ · XXL-JOB</text>
+    <text x="76" y="606" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">数据与中间件</text>
+    <text x="76" y="636" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">MySQL · Redis · Elasticsearch · MinIO · EMQ · XXL-JOB</text>
   </g>
   <g>
     <rect x="828" y="116" width="324" height="164" rx="12" fill="#1B1F26" stroke="#2C3139"/>
-    <text x="856" y="152" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">中间件分工</text>
-    <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">XXL-JOB 分片调度</text>
-    <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">ES 存订单</text>
-    <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">EMQ 设备与通知</text>
-    <text x="856" y="262" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">MinIO 对象存储</text>
+    <text x="856" y="152" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">中间件分工</text>
+    <text x="856" y="184" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">XXL-JOB 分片调度</text>
+    <text x="856" y="210" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">ES 存订单</text>
+    <text x="856" y="236" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">EMQ 设备与通知</text>
+    <text x="856" y="262" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">MinIO 对象存储</text>
   </g>
   <g>
     <rect x="828" y="304" width="324" height="152" rx="12" fill="#1B1F26" stroke="#2C3139"/>
-    <text x="856" y="340" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">中间件与存储</text>
+    <text x="856" y="340" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#67E8F9" letter-spacing="2">中间件与存储</text>
     <rect x="856" y="360" width="268" height="38" rx="8" fill="#232830"/>
-    <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">6 个业务端</text>
+    <text x="876" y="385" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">6 个业务端</text>
     <rect x="856" y="406" width="268" height="38" rx="8" fill="#232830"/>
-    <text x="876" y="431" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">3 个工程模块</text>
+    <text x="876" y="431" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">3 个工程模块</text>
   </g>
-  <text x="48" y="716" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#6B7280">模块名取自仓库 pom.xml 与 README 工程结构，非示意图臆造。</text>
+  <text x="48" y="716" font-family="'Noto Sans SC', Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#6B7280">模块名取自仓库 pom.xml 与 README 工程结构，非示意图臆造。</text>
 </svg>

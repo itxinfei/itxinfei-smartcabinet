@@ -294,7 +294,7 @@ onMounted(() => {
 .popup-result table span {
     display: block;
     width: 100%;
-    font-family: arial;
+    font-family: 'Noto Sans SC', arial;
     line-height: 30px;
     height: 30px;
     white-space: nowrap;
