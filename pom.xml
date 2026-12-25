@@ -35,7 +35,7 @@
         <jjwt.version>0.13.0</jjwt.version>
         <fastjson2.version>2.0.66</fastjson2.version>
         <easyexcel.version>4.0.3</easyexcel.version>
-        <minio.version>8.6.0</minio.version>
+        <minio.version>9.0.4</minio.version>
         <xxl-job.version>3.5.0</xxl-job.version>
         <springdoc.version>3.2.1</springdoc.version>
         <!-- Elasticsearch 9.5.7：9.x 已移除 rest-high-level-client，统一走 elasticsearch-java -->
