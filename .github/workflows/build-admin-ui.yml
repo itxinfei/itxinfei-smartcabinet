@@ -48,7 +48,7 @@ jobs:
         run: npm run build:prod
 
       - name: Upload dist
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cabinet-admin-dist
           path: itxinfei-cabinet-admin-ui/dist
