@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-smartcabinet/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-smartcabinet/demo/admin/"><b>🖥 运营后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-smartcabinet/demo/app/"><b>🛒 客户端演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-smartcabinet/demo/device/"><b>🔧 补货运维端演示</b></a>
+  <a href="https://itxinfei-smartcabinet.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-smartcabinet.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-smartcabinet.pages.dev/demo/app/"><b>🛒 客户端演示</b></a> ·
+  <a href="https://itxinfei-smartcabinet.pages.dev/demo/device/"><b>🔧 补货运维端演示</b></a>
 </p>
 
 <p align="center">
