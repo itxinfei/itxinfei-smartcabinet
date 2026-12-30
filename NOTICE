@@ -1,0 +1,15 @@
+心飞货柜（itxinfei-smartcabinet）
+Copyright 2026 itxinfei
+
+本产品依据 Apache License 2.0 授权，许可证全文见仓库根目录 LICENSE 文件。
+
+许可边界（子目录）：
+
+- itxinfei-cabinet-admin-ui/ 另行适用其随附的 LICENSE（The MIT License，Copyright (c) 2018 RuoYi）。该子目录内代码的原始著作权归原作者所有，本仓根 LICENSE 不覆盖、也不构成对其再许可。
+
+上游来源：
+
+- RuoYi-Vue3（MIT，Copyright (c) 2018 RuoYi）：管理端前端基座的原始来源。
+- 帝可得 dkd-vue：该管理端工程自述由原帝可得前端 dkd-vue 改造而来（页面骨架沿用、接口层已重写），原始许可待核实。
+
+本 NOTICE 仅出于归属声明目的而提供，不替代、也不修改任何第三方的许可条款。
