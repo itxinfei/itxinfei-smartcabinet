@@ -5,7 +5,7 @@ import java.lang.annotation.*;
 /**
  * 协议处理类型注解
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

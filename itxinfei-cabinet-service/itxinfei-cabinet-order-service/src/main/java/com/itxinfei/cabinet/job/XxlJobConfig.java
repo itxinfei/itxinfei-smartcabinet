@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * xxl-job config
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Configuration
 @Slf4j

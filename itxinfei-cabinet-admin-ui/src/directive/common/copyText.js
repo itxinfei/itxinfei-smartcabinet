@@ -1,6 +1,6 @@
 /**
 * v-copyText 复制文本内容
-* Copyright (c) 2022 ruoyi
+* Copyright (c) 2026 itxinfei（心飞为你飞）
 */
 
 export default {

@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * JWT令牌包装对象
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class TokenObject {

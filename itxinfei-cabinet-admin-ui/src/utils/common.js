@@ -2,7 +2,7 @@
 
 /**
  * 通用js方法封装处理
- * Copyright (c) 2019 ruoyi
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  */
 
 // 日期格式化

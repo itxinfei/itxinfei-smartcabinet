@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import java.io.InputStream;
 
 /**
- * @author Administrator
+ * @author itxinfei（心飞为你飞）
  */
 @Component
 public class WxPaySdkConfig extends WXPayConfig {

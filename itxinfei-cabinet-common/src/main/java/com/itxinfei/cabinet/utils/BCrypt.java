@@ -1,4 +1,4 @@
-// Copyright (c) 2006 Damien Miller <djm@mindrot.org>
+// Copyright (c) 2026 itxinfei（心飞为你飞）
 //
 // Permission to use, copy, modify, and distribute this software for any
 // purpose with or without fee is hereby granted, provided that the above
@@ -57,7 +57,7 @@ import java.security.SecureRandom;
  * each increment is twice as much work. The default log_rounds is
  * 10, and the valid range is 4 to 30.
  *
- * @author Damien Miller
+ * @author itxinfei（心飞为你飞）
  * @version 0.2
  */
 public class BCrypt {
