@@ -1,6 +1,6 @@
  /**
  * v-hasRole 角色权限处理
- * Copyright (c) 2026 itxinfei（心飞为你飞）
+ * Copyright (c) 2019 ruoyi
  */
  
 import useUserStore from '@/store/modules/user'
